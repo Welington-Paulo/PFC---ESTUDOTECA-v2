@@ -1,166 +1,179 @@
 /* ============================================================
-   css/global.css - ESTRUTURA MASTER V4.2
+   css/global.css - Estrutura e Layout SaaS Elite (V5.0)
    ============================================================ */
 
-/* 1. RESET E BASE */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Inter', sans-serif;
-}
-
+/* --- 1. ESTRUTURA DE APP (FLEX) --- */
 body {
-    background-color: #f8fafc;
     display: flex;
     min-height: 100vh;
+    background-color: var(--slate-50);
 }
 
-/* 2. SIDEBAR - FIXA E PROFISSIONAL */
+/* SIDEBAR FIXA */
 .sidebar {
     width: 280px;
     height: 100vh;
-    background-color: #011b29; /* Azul bem escuro */
+    background-color: var(--slate-900);
+    background-image: radial-gradient(circle at 0% 0%, rgba(255,183,3,0.05) 0%, transparent 50%);
     position: fixed;
     left: 0;
     top: 0;
     display: flex;
     flex-direction: column;
-    padding: 30px 20px;
     z-index: 1000;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    transition: var(--transition);
 }
 
-.logo-container {
-    margin-bottom: 40px;
-    text-align: center;
-}
-
-.site-logo {
-    width: 140px;
-}
-
-.nav-label {
-    color: rgba(255, 255, 255, 0.3);
-    font-size: 0.7rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin: 20px 0 10px 10px;
-}
-
-.nav-menu {
-    flex-grow: 1; /* Faz o menu ocupar o espaço disponível */
-}
-
-.nav-link {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 18px;
-    color: rgba(255, 255, 255, 0.6);
-    text-decoration: none;
-    font-weight: 600;
-    border-radius: 12px;
-    transition: 0.3s;
-    margin-bottom: 5px;
-}
-
-.nav-link i {
-    font-size: 1.1rem;
-    width: 25px;
-}
-
-.nav-link:hover {
-    background: rgba(255, 255, 255, 0.05);
-    color: white;
-}
-
-.nav-link.active {
-    background: #ffb703; /* Amarelo EstudoTeca */
-    color: #011b29;
-}
-
-/* 3. ÁREA DE CONFIGURAÇÕES E PERFIL (BASE DA SIDEBAR) */
-.sidebar-bottom {
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    padding-top: 20px;
+/* CONTAINER DO CONTEÚDO (COMPENSA A SIDEBAR) */
+.main-wrapper {
+    flex: 1;
+    margin-left: 280px; /* Largura da sidebar */
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    min-width: 0; /* Evita quebra de layout em grids */
 }
 
-.btn-settings {
-    background: rgba(255, 255, 255, 0.05);
-    border: none;
-    color: white;
-    padding: 12px;
-    border-radius: 10px;
-    cursor: pointer;
+/* --- 2. HEADER TRANSLÚCIDO (GLASSMORPISM) --- */
+.main-header {
+    height: 80px;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-bottom: 1px solid var(--slate-100);
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 10px;
-    font-weight: 600;
-    transition: 0.3s;
+    padding: 0 40px;
+    position: sticky;
+    top: 0;
+    z-index: 900;
 }
 
-.btn-settings:hover {
-    background: rgba(255, 255, 255, 0.1);
-}
-
-.profile-card-sidebar {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 15px;
-    padding: 12px;
-}
-
-.u-name {
-    color: white;
-    font-size: 0.9rem;
-    font-weight: 700;
-}
-
-.u-plan {
-    color: #ffb703;
-    font-size: 0.65rem;
-    font-weight: 800;
-    text-transform: uppercase;
-}
-
-/* 4. CONTAINER DE CONTEÚDO */
-.app-container {
-    margin-left: 280px; /* MESMA LARGURA DA SIDEBAR */
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
-}
-
-.main-content {
+/* --- 3. SISTEMA DE ISOLAMENTO DE SEÇÕES (TABS) --- */
+.content-viewport {
     padding: 40px;
-    width: 100%;
+    flex: 1;
     max-width: 1400px;
+    width: 100%;
     margin: 0 auto;
 }
 
-/* 5. SISTEMA DE ABAS (CORREÇÃO DE EXIBIÇÃO) */
-.tab-content {
+/* Regra de Ouro: Esconde tudo que não for ativo */
+.tab-pane {
     display: none;
+    opacity: 0;
+    transform: translateY(10px);
 }
 
-.tab-content.active {
+.tab-pane.active {
     display: block;
-    animation: fadeIn 0.4s ease;
+    animation: tabEnter 0.5s ease forwards;
 }
 
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+@keyframes tabEnter {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-/* 6. TOAST CONTAINER (NOTIFICAÇÕES) */
-#toast-container {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    z-index: 9999;
+/* --- 4. SIDEBAR: ESTILO DOS ITENS --- */
+.sidebar-header {
+    padding: 40px 30px;
+}
+
+.logo-img {
+    width: 140px;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3));
+}
+
+.nav-section {
+    padding: 0 15px 30px;
+}
+
+.nav-section-title {
+    display: block;
+    color: var(--slate-400);
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+    margin-left: 15px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 15px;
+    color: var(--slate-400);
+    border-radius: var(--radius-md);
+    margin-bottom: 4px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.icon-box {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.nav-item:hover {
+    color: var(--white);
+    background: var(--sidebar-item-hover);
+}
+
+.nav-item:hover .icon-box {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--primary);
+}
+
+.nav-item.active {
+    color: var(--secondary);
+    background: var(--primary);
+    box-shadow: 0 10px 20px -5px rgba(255, 183, 3, 0.3);
+}
+
+.nav-item.active .icon-box {
+    background: rgba(1, 27, 41, 0.2);
+    color: var(--secondary);
+}
+
+/* --- 5. RESPONSIVIDADE SaaS --- */
+@media (max-width: 1100px) {
+    .sidebar {
+        width: 90px;
+        padding: 20px 10px;
+    }
+    .main-wrapper {
+        margin-left: 90px;
+    }
+    .nav-section-title, .nav-item span, .user-meta, .chevron, .logo-img {
+        display: none;
+    }
+    .brand-logo::after {
+        content: 'ET';
+        color: var(--primary);
+        font-weight: 900;
+        font-size: 1.5rem;
+    }
+    .nav-item {
+        justify-content: center;
+        padding: 15px 0;
+    }
+    .icon-box {
+        width: 45px;
+        height: 45px;
+        font-size: 1.2rem;
+    }
 }

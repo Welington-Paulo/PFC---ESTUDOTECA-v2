@@ -1,117 +1,95 @@
 /* ============================================================
-   css/variables.css - Design System SaaS Premium (V4.0)
+   css/variables.css - Design System SaaS Elite (V5.0)
    ============================================================ */
 
 :root {
-    /* --- PALETA DE CORES (SaaS Moderno) --- */
-    --primary: #fbbf24;        /* Âmbar (Energia e Atenção) */
-    --primary-hover: #f59e0b;
-    --secondary: #0f172a;      /* Navy Profundo (Confiança e Foco) */
-    --bg-app: #f8fafc;         /* Cinza Gelo (Descanso Visual) */
-    --white: #ffffff;
+    /* --- CORES DE MARCA (EstudoTeca Core) --- */
+    --primary: #ffb703;            /* Âmbar Vibrante */
+    --primary-hover: #fb8500;
+    --primary-light: rgba(255, 183, 3, 0.15);
     
-    /* --- CORES DE ESTADO --- */
-    --success: #22c55e;
-    --danger: #ef4444;
-    --warning: #f59e0b;
-    --info: #3b82f6;
+    /* --- PALETA NEUTRA (SaaS Slates) --- */
+    --slate-50: #f8fafc;           /* Fundo do App */
+    --slate-100: #f1f5f9;          /* Bordas e Divisores */
+    --slate-200: #e2e8f0;          /* Inputs inativos */
+    --slate-400: #94a3b8;          /* Textos de apoio */
+    --slate-600: #475569;          /* Textos secundários */
+    --slate-800: #1e293b;          /* Títulos e Textos principais */
+    --slate-900: #0f172a;          /* Fundo Sidebar e Modais Dark */
+
+    /* --- SISTEMA DE STATUS (CONFORME SOLICITADO) --- */
+    --status-pending: #f43f5e;     /* ROSA/VERMELHO: Atividade pendente */
+    --status-success: #10b981;     /* ESMERALDA: Atividade concluída */
+    --status-today: #f97316;       /* LARANJA: Compromisso de hoje */
+    --status-upcoming: #eab308;    /* AMARELO: Marcado para o futuro */
+    --status-info: #3b82f6;        /* AZUL: Informativo geral */
+
+    /* --- GLASSMORPHISM & TRANSLUCIDEZ --- */
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.3);
+    --glass-blur: blur(12px);
     
-    /* --- ESCALA DE CINZAS (Controle de Hierarquia) --- */
-    --slate-50: #f8fafc;
-    --slate-100: #f1f5f9;
-    --slate-200: #e2e8f0;
-    --slate-400: #94a3b8;
-    --slate-500: #64748b;
-    --slate-600: #475569;
-    --slate-800: #1e293b;
-    --slate-900: #0f172a;
+    --sidebar-bg: rgba(1, 27, 41, 0.98);
+    --sidebar-item-hover: rgba(255, 255, 255, 0.05);
 
-    /* --- ELEVAÇÃO E SOMBRAS (Efeito 3D Suave) --- */
-    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-    --shadow-premium: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    /* --- ELEVAÇÃO E SOMBRAS (EFEITO 3D) --- */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+    --shadow-premium: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    --shadow-modal: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
 
-    /* --- ARREDONDAMENTOS --- */
+    /* --- CURVAS E ESPAÇAMENTO --- */
     --radius-sm: 8px;
-    --radius-md: 12px;
+    --radius-md: 14px;
     --radius-lg: 20px;
     --radius-xl: 32px;
 
-    /* --- FONTES --- */
-    --font-main: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    
-    /* --- TRANSIÇÕES --- */
-    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    /* --- TIPOGRAFIA --- */
+    --font-main: 'Plus Jakarta Sans', sans-serif;
+    --font-secondary: 'Inter', sans-serif;
 }
 
-/* ============================================================
-   RESET GLOBAL E PADRONIZAÇÃO
-   ============================================================ */
-
+/* RESET E BASE */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    outline: none;
 }
 
 body {
     font-family: var(--font-main);
-    background-color: var(--bg-app);
+    background-color: var(--slate-50);
     color: var(--slate-800);
-    line-height: 1.5;
     overflow-x: hidden;
-}
-
-h1, h2, h3, h4, h5 {
-    color: var(--slate-900);
-    font-weight: 700;
-    letter-spacing: -0.025em;
+    -webkit-font-smoothing: antialiased;
 }
 
 button {
     font-family: var(--font-main);
     cursor: pointer;
     border: none;
-    outline: none;
-    transition: var(--transition);
+    background: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-input, select, textarea {
-    font-family: var(--font-main);
+input, textarea {
+    font-family: var(--font-secondary);
 }
 
-/* Scrollbar Personalizada (Estilo Mac/SaaS) */
+/* Scrollbar Customizada SaaS */
 ::-webkit-scrollbar {
-    width: 8px;
+    width: 6px;
+    height: 6px;
 }
-
 ::-webkit-scrollbar-track {
-    background: var(--bg-app);
+    background: transparent;
 }
-
 ::-webkit-scrollbar-thumb {
     background: var(--slate-200);
     border-radius: 10px;
 }
-
 ::-webkit-scrollbar-thumb:hover {
     background: var(--slate-400);
-}
-
-/* Classes Utilitárias */
-.text-muted { color: var(--slate-500); }
-.w-100 { width: 100%; }
-.hidden { display: none !important; }
-
-/* Animação de Fade-In para Abas */
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.tab-pane.active {
-    animation: fadeIn 0.4s ease-out;
 }

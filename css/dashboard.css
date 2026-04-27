@@ -1,237 +1,200 @@
 /* ============================================================
-   css/dashboard.css - Layout SaaS Premium Completo (V4.2)
+   css/dashboard.css - Layout SaaS Isolado e Centralizado (V4.5)
    ============================================================ */
 
-/* --- 1. ESTRUTURA BASE --- */
+/* --- 1. ESTRUTURA DE ISOLAMENTO --- */
 .main-wrapper {
-    margin-left: 280px; /* Espaço para a sidebar */
+    margin-left: 280px;
     width: calc(100% - 280px);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background-color: var(--bg-app);
 }
 
 .content-view {
     padding: 40px;
-    width: 100%;
     max-width: 1400px;
+    width: 100%;
     margin: 0 auto;
 }
 
-/* --- 2. SIDEBAR (MENU LATERAL) --- */
+/* Sistema de Abas (Section Switching) */
+.tab-pane {
+    display: none; /* Esconde todas por padrão */
+    animation: fadeIn 0.4s ease-out;
+}
+
+.tab-pane.active {
+    display: block; /* Mostra apenas a ativa */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 2. SIDEBAR E PERFIL (CORREÇÃO VISUAL) --- */
 .sidebar {
-    width: 280px;
-    height: 100vh;
+    width: 280px; height: 100vh;
     background: var(--secondary);
-    position: fixed;
-    left: 0; top: 0;
-    display: flex;
-    flex-direction: column;
-    padding: 24px;
-    z-index: 1000;
+    position: fixed; left: 0; top: 0;
+    display: flex; flex-direction: column;
+    padding: 24px; z-index: 1000;
 }
 
-.sidebar-brand { margin-bottom: 40px; padding-left: 10px; }
-.site-logo { width: 150px; }
-
-.group-title {
-    display: block;
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: var(--slate-500);
-    margin: 25px 0 12px 10px;
-    font-weight: 800;
-}
+.sidebar-nav { margin-top: 20px; }
 
 .nav-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 18px;
-    color: var(--slate-400);
-    text-decoration: none;
-    border-radius: var(--radius-md);
-    font-weight: 600;
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 18px; color: var(--slate-400);
+    border-radius: var(--radius-md); font-weight: 600;
     margin-bottom: 5px;
-    transition: var(--transition);
 }
 
-.nav-item i { font-size: 1.1rem; width: 25px; text-align: center; }
+.nav-item.active { background: var(--primary); color: var(--secondary); }
 
-.nav-item:hover { background: rgba(255,255,255,0.05); color: var(--white); }
-
-.nav-item.active {
-    background: var(--primary);
-    color: var(--secondary);
-    box-shadow: var(--shadow-lg);
-}
-
-/* Sidebar Footer & Perfil */
-.sidebar-footer { margin-top: auto; }
+/* Card de Perfil na Sidebar */
 .user-profile-card {
     background: rgba(255,255,255,0.03);
     border: 1px solid rgba(255,255,255,0.08);
     border-radius: var(--radius-lg);
-    padding: 15px;
-    cursor: pointer;
+    padding: 12px; transition: 0.3s;
 }
 
-.user-info { display: flex; align-items: center; gap: 12px; color: white; position: relative; }
-.avatar-img { width: 42px; height: 42px; border-radius: 12px; border: 2px solid var(--primary); }
-.user-details { display: flex; flex-direction: column; flex: 1; }
-.user-name { font-size: 0.95rem; font-weight: 700; }
-.user-status { font-size: 0.7rem; color: var(--slate-500); }
+.profile-menu {
+    max-height: 0; overflow: hidden;
+    transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex; flex-direction: column; gap: 5px;
+}
 
-/* --- 3. TOP BAR (CABEÇALHO) --- */
-.top-bar {
-    height: 85px;
-    background: rgba(255, 255, 255, 0.8);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--slate-200);
+.user-profile-card.active .profile-menu {
+    max-height: 200px; margin-top: 15px; padding-top: 15px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.profile-menu a {
+    color: var(--slate-400); font-size: 0.85rem;
+    padding: 8px; border-radius: 8px;
+}
+
+.profile-menu a:hover { background: rgba(255,255,255,0.05); color: white; }
+
+/* --- 3. MODAIS CENTRALIZADOS (O QUE VOCÊ PEDIU) --- */
+.modal-blur {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(15, 23, 42, 0.5); /* Overlay escuro */
+    backdrop-filter: blur(8px); /* Efeito de vidro */
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 40px;
+    align-items: center; /* Centraliza verticalmente */
+    justify-content: center; /* Centraliza horizontalmente */
+    z-index: 2000;
+}
+
+.modal-card-center {
+    background: var(--white);
+    width: 100%;
+    max-width: 450px;
+    padding: 35px;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-modal);
+    animation: modalPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes modalPop {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* --- 4. NOTIFICAÇÕES E STATUS (CORES) --- */
+.notif-dropdown {
+    position: absolute;
+    top: 70px; right: 0;
+    width: 320px; background: white;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--slate-200);
+    z-index: 1000; overflow: hidden;
+}
+
+.notif-header {
+    padding: 15px 20px; background: var(--slate-50);
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid var(--slate-200);
+}
+
+.notif-item {
+    padding: 15px 20px; border-bottom: 1px solid var(--slate-100);
+    display: flex; flex-direction: column; gap: 4px;
+    border-left: 4px solid transparent;
+}
+
+/* CORES DE STATUS PEDIDAS */
+.status-pending { border-left-color: var(--status-pending); background: #fef2f2; } /* Vermelho */
+.status-success { border-left-color: var(--status-success); background: #f0fdf4; } /* Verde */
+.status-upcoming { border-left-color: var(--status-upcoming); background: #fefce8; } /* Amarelo */
+.status-today { border-left-color: var(--status-today); background: #fff7ed; } /* Laranja */
+
+.notif-item strong { font-size: 0.9rem; color: var(--secondary); }
+.notif-item small { font-size: 0.75rem; color: var(--slate-500); }
+
+/* --- 5. COMPONENTES DAS DISCIPLINAS --- */
+.disciplinas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 25px; margin-top: 30px;
+}
+
+.subject-card {
+    background: white; padding: 25px; border-radius: var(--radius-xl);
+    border: 1px solid var(--slate-200); transition: 0.3s;
+}
+
+.subject-card:hover { border-color: var(--primary); transform: translateY(-5px); }
+
+/* --- 6. HEADER E SEARCH --- */
+.top-bar {
+    height: 80px; background: rgba(255,255,255,0.8);
+    backdrop-filter: blur(10px); padding: 0 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid var(--slate-200);
     position: sticky; top: 0; z-index: 900;
 }
 
 .search-engine {
-    background: var(--slate-100);
-    padding: 12px 20px;
-    border-radius: 14px;
-    width: 450px;
-    display: flex;
-    align-items: center;
-    gap: 15px;
+    background: var(--slate-100); padding: 10px 20px;
+    border-radius: 12px; width: 400px; display: flex; align-items: center; gap: 10px;
 }
 
-.search-engine input { border: none; background: none; outline: none; width: 100%; font-weight: 500; color: var(--secondary); }
-.search-engine i { color: var(--slate-400); }
+.search-engine input { border: none; background: none; width: 100%; }
 
-.top-actions { display: flex; align-items: center; gap: 20px; }
-.notif-btn, .btn-config { background: none; font-size: 1.2rem; color: var(--slate-600); position: relative; }
-.pulse-dot { position: absolute; top: 0; right: 0; width: 8px; height: 8px; background: var(--danger); border-radius: 50%; border: 2px solid white; }
-
-/* --- 4. ABA INÍCIO (DASHBOARD HERO) --- */
+/* --- 7. DASHBOARD HERO (INÍCIO) --- */
 .welcome-hero {
-    background: linear-gradient(135deg, var(--secondary) 0%, #1e293b 100%);
-    border-radius: var(--radius-xl);
-    padding: 50px;
-    color: white;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 30px;
-    box-shadow: var(--shadow-premium);
+    background: var(--secondary); border-radius: var(--radius-xl);
+    padding: 40px; color: white; display: flex; justify-content: space-between;
+    align-items: center; margin-bottom: 30px;
 }
 
-.hero-text h1 { color: white; font-size: 2.5rem; margin-bottom: 10px; }
-.hero-text p { color: var(--slate-400); font-size: 1.1rem; margin-bottom: 30px; }
-.hero-btns { display: flex; gap: 15px; }
-
-/* Quick Stats (Cards lado a lado) */
 .quick-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 25px;
-    margin-bottom: 50px;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 20px; margin-bottom: 40px;
 }
 
 .q-card {
-    background: var(--white);
-    padding: 25px;
-    border-radius: var(--radius-lg);
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    border: 1px solid var(--slate-100);
-    box-shadow: var(--shadow-md);
+    background: white; padding: 25px; border-radius: var(--radius-lg);
+    display: flex; align-items: center; gap: 15px; border: 1px solid var(--slate-200);
 }
 
 .q-icon {
-    width: 55px; height: 55px;
-    background: #fffbeb;
-    color: var(--primary);
-    border-radius: 15px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.5rem;
+    width: 50px; height: 50px; background: var(--slate-100);
+    color: var(--primary); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
 }
 
-.q-info h3 { font-size: 1.6rem; color: var(--secondary); margin: 0; }
-.q-info p { color: var(--slate-500); margin: 0; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; }
-
-/* --- 5. GRID DE DISCIPLINAS --- */
-.section-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-bottom: 30px;
-}
-
-.title-lg { font-size: 2rem; margin-bottom: 5px; }
-.subtitle { color: var(--slate-500); font-weight: 500; }
-
-.disciplinas-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-    gap: 25px;
-}
-
-.subject-card {
-    background: var(--white);
-    padding: 30px;
-    border-radius: var(--radius-xl);
-    border: 1px solid var(--slate-200);
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-    transition: var(--transition);
-}
-
-.subject-card:hover { transform: translateY(-10px); border-color: var(--primary); box-shadow: var(--shadow-premium); }
-
-.subject-info { display: flex; align-items: center; gap: 18px; }
-.subject-icon { width: 55px; height: 55px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
-
-/* Cores das Áreas */
-.subject-icon.exatas { background: #e0f2fe; color: #0ea5e9; }
-.subject-icon.linguagens { background: #fef3c7; color: #d97706; }
-.subject-icon.humanas { background: #fee2e2; color: #ef4444; }
-.subject-icon.biologicas { background: #dcfce7; color: #22c55e; }
-
-.subject-text h3 { margin: 0; font-size: 1.3rem; }
-.subject-text span { font-size: 0.75rem; font-weight: 800; color: var(--slate-400); }
-
-/* Seletor de Ano nos Cards */
-.year-selector { display: flex; background: var(--slate-100); padding: 5px; border-radius: 14px; gap: 5px; }
-.btn-year-sm { flex: 1; padding: 10px; border-radius: 10px; font-size: 0.8rem; font-weight: 800; background: transparent; color: var(--slate-500); }
-.btn-year-sm.active { background: white; color: var(--primary-hover); box-shadow: var(--shadow-sm); }
-
-.subject-footer { display: flex; gap: 12px; }
-.btn-study { flex: 2; background: var(--secondary); color: white; border-radius: 14px; padding: 14px; font-weight: 700; }
-.btn-review { flex: 1; background: var(--slate-100); color: var(--slate-600); border-radius: 14px; padding: 14px; font-weight: 700; }
-.btn-study:hover { background: var(--primary); color: var(--secondary); }
-
-/* --- 6. AGENDA & CALENDÁRIO --- */
-.agenda-container { display: grid; grid-template-columns: 1fr 350px; gap: 30px; }
-
-.calendar-card { background: white; border-radius: var(--radius-xl); padding: 30px; border: 1px solid var(--slate-200); }
-.calendar-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
-.calendar-grid-header { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-weight: 800; color: var(--slate-400); font-size: 0.8rem; text-transform: uppercase; margin-bottom: 15px; }
-.calendar-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
-
-/* --- 7. RESPONSIVIDADE --- */
-@media (max-width: 1200px) {
+/* Responsividade */
+@media (max-width: 1024px) {
     .sidebar { width: 90px; padding: 20px 10px; }
-    .site-logo, .group-title, .nav-item span, .user-details, .user-info i { display: none; }
+    .nav-item span, .group-title, .user-details, .arrow-icon, .site-logo { display: none; }
     .main-wrapper { margin-left: 90px; width: calc(100% - 90px); }
-    .nav-item { justify-content: center; padding: 18px; }
-}
-
-@media (max-width: 768px) {
-    .welcome-hero { flex-direction: column; text-align: center; gap: 30px; }
-    .top-bar { padding: 0 20px; }
-    .search-engine { width: 200px; }
 }

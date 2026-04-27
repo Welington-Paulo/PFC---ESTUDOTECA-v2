@@ -3,267 +3,316 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EstudoTeca | Dashboard Premium SaaS</title>
+    <title>EstudoTeca | Dashboard Premium</title>
     
-    <!-- Fontes de Alta Performance -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tipografia de Alta Performance -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome 6.5.1 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
-    <!-- CSS Unificado e Melhorado -->
+    <!-- Folhas de Estilo (Arquivos que enviarei a seguir) -->
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/dashboard.css">
 </head>
-<body>
+<body class="saas-theme">
 
-    <!-- Overlay de Carregamento (UX Profissional) -->
+    <!-- Loader de Entrada (Efeito Profissional ao carregar) -->
     <div id="app-loader" class="loader-overlay hidden">
-        <div class="spinner"></div>
+        <div class="spinner-premium"></div>
     </div>
 
-    <!-- Container de Notificações (Toast) -->
+    <!-- Sistema de Notificações Laterais (Toasts) -->
     <div id="toast-container"></div>
 
-    <!-- SIDEBAR SaaS (Revisada: Mais fina e elegante) -->
+    <!-- SIDEBAR PREMIUM (Efeito Glass Dark) -->
     <aside class="sidebar">
-        <div class="sidebar-brand">
-            <img src="assets/logo-branca.png" alt="EstudoTeca" class="site-logo">
+        <div class="sidebar-header">
+            <div class="brand-logo">
+                <img src="assets/logo-branca.png" alt="EstudoTeca" class="logo-img">
+            </div>
         </div>
         
-        <nav class="sidebar-nav">
-            <div class="nav-group">
-                <small class="group-title">Menu Principal</small>
-                <a href="#" class="nav-item active" onclick="App.showTab('inicio')">
-                    <i class="fa-solid fa-grid-2"></i> <span>Dashboard</span>
-                </a>
-                <a href="#" class="nav-item" onclick="App.showTab('disciplinas')">
-                    <i class="fa-solid fa-book-bookmark"></i> <span>Disciplinas</span>
-                </a>
-                <a href="#" class="nav-item" onclick="App.showTab('agenda')">
-                    <i class="fa-solid fa-calendar-check"></i> <span>Cronograma</span>
-                </a>
-            </div>
+        <div class="sidebar-content">
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <small class="nav-section-title">Principal</small>
+                    <a href="javascript:void(0)" class="nav-item active" onclick="App.showTab('inicio')">
+                        <div class="icon-box"><i class="fa-solid fa-house-chimney"></i></div>
+                        <span>Início</span>
+                    </a>
+                    <a href="javascript:void(0)" class="nav-item" onclick="App.showTab('disciplinas')">
+                        <div class="icon-box"><i class="fa-solid fa-book-open-reader"></i></div>
+                        <span>Disciplinas</span>
+                    </a>
+                    <a href="javascript:void(0)" class="nav-item" onclick="App.showTab('cronograma')">
+                        <div class="icon-box"><i class="fa-solid fa-calendar-check"></i></div>
+                        <span>Cronograma</span>
+                    </a>
+                </div>
 
-            <div class="nav-group">
-                <small class="group-title">Ferramentas</small>
-                <a href="#" class="nav-item" onclick="App.showTab('vestibular')">
-                    <i class="fa-solid fa-graduation-cap"></i> <span>Vestibulares</span>
-                </a>
-                <a href="#" class="nav-item" onclick="App.showTab('atividades')">
-                    <i class="fa-solid fa-laptop-code"></i> <span>Simulados</span>
-                </a>
-            </div>
-        </nav>
+                <div class="nav-section">
+                    <small class="nav-section-title">Estudos Avançados</small>
+                    <a href="javascript:void(0)" class="nav-item" onclick="App.showTab('vestibular')">
+                        <div class="icon-box"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <span>Vestibular</span>
+                    </a>
+                    <a href="javascript:void(0)" class="nav-item" onclick="App.showTab('simulados')">
+                        <div class="icon-box"><i class="fa-solid fa-vial-circle-check"></i></div>
+                        <span>Simulados</span>
+                    </a>
+                </div>
+            </nav>
+        </div>
 
         <div class="sidebar-footer">
-            <div class="user-profile-card" onclick="App.toggleAccordion('sidebarProfileAccordion')" id="sidebarProfileAccordion">
-                <div class="user-info">
-                    <img src="" alt="Avatar" class="avatar-img" id="sidebar-avatar-img">
-                    <div class="user-details">
-                        <span class="user-name" id="sidebar-user-name">Carregando...</span>
-                        <span class="user-status">Plano Premium</span>
+            <div class="profile-card-minimal" id="sidebarProfileAccordion">
+                <div class="profile-trigger" onclick="App.toggleAccordion('sidebarProfileAccordion')">
+                    <div class="avatar-wrapper">
+                        <img src="" alt="User" id="sidebar-avatar-img">
+                        <div class="online-indicator"></div>
                     </div>
-                    <i class="fa-solid fa-chevron-up"></i>
+                    <div class="user-meta">
+                        <span class="user-name" id="sidebar-user-name">...</span>
+                        <span class="user-badge">Membro Premium</span>
+                    </div>
+                    <i class="fa-solid fa-angle-up chevron"></i>
                 </div>
-                <div class="profile-menu">
-                    <a href="javascript:void(0)" onclick="App.openProfileModal()"><i class="fa-solid fa-user-gear"></i> Perfil</a>
-                    <a href="javascript:void(0)" onclick="apiService.logout()" class="logout"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+                <div class="profile-dropdown">
+                    <div class="dropdown-inner">
+                        <a href="javascript:void(0)" onclick="App.openProfileModal()"><i class="fa-solid fa-circle-user"></i> Meu Perfil</a>
+                        <a href="javascript:void(0)" onclick="App.openProfileModal()"><i class="fa-solid fa-sliders"></i> Ajustes</a>
+                        <div class="divider"></div>
+                        <a href="javascript:void(0)" onclick="apiService.logout()" class="logout-link"><i class="fa-solid fa-power-off"></i> Sair da Conta</a>
+                    </div>
                 </div>
             </div>
         </div>
     </aside>
 
-    <!-- CONTAINER PRINCIPAL -->
+    <!-- ÁREA PRINCIPAL -->
     <div class="main-wrapper">
         
-        <!-- HEADER (Glassmorphism Effect) -->
-        <header class="top-bar">
-            <div class="search-engine">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" placeholder="O que você quer estudar hoje?">
+        <!-- HEADER SUPERIOR (Glassmorphism Light) -->
+        <header class="main-header">
+            <div class="header-left">
+                <div class="search-bar-modern">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Pesquisar em seus materiais de estudo...">
+                    <span class="search-shortcut">/</span>
+                </div>
             </div>
             
-            <div class="top-actions">
-                <div class="action-item">
-                    <button class="notif-btn" onclick="App.toggleNotifDropdown()">
-                        <i class="fa-solid fa-bell"></i>
-                        <span class="pulse-dot"></span>
-                    </button>
-                    <div class="notif-dropdown" id="notifDropdown">
-                        <div class="notif-header">Notificações</div>
-                        <div class="notif-body" id="notif-list">
-                            <p class="empty-msg">Nenhuma novidade por enquanto.</p>
+            <div class="header-right">
+                <div class="action-buttons">
+                    <!-- Dropdown de Notificações Internas -->
+                    <div class="notif-container">
+                        <button class="icon-btn-circle" onclick="App.toggleNotifDropdown()">
+                            <i class="fa-solid fa-bell"></i>
+                            <span class="notif-count hidden" id="notif-dot"></span>
+                        </button>
+                        <div class="notif-panel hidden" id="notifDropdown">
+                            <div class="panel-header">
+                                <h3>Notificações</h3>
+                                <span class="mark-read">Marcar lidas</span>
+                            </div>
+                            <div class="panel-body" id="notif-list">
+                                <!-- Lista de notificações via JS -->
+                            </div>
+                            <div class="panel-footer">
+                                <a href="#">Ver todo o histórico</a>
+                            </div>
                         </div>
                     </div>
-                </div>
-                
-                <div class="vertical-divider"></div>
 
-                <button class="btn-config" onclick="App.openConfigModal()">
-                    <i class="fa-solid fa-gear"></i>
-                </button>
+                    <div class="v-divider"></div>
+                    
+                    <button class="btn-config-icon" onclick="App.openProfileModal()">
+                        <i class="fa-solid fa-gear"></i>
+                    </button>
+                </div>
             </div>
         </header>
 
-        <!-- CONTEÚDO DINÂMICO -->
-        <main class="content-view">
+        <!-- VIEWPORT DE CONTEÚDO (Isolamento por abas) -->
+        <main class="content-viewport">
             
-            <!-- ABA 1: INÍCIO (DASHBOARD) -->
+            <!-- SECTION: INÍCIO -->
             <section id="tab-inicio" class="tab-pane active">
-                <div class="welcome-hero">
-                    <div class="hero-text">
-                        <h1 id="welcome-msg">Olá, Estudante! 👋</h1>
-                        <p>Você já completou <strong>65%</strong> da sua meta semanal. Mantenha o foco!</p>
-                        <div class="hero-btns">
-                            <button class="btn-glow" onclick="App.showTab('disciplinas')">Continuar Estudos</button>
-                            <button class="btn-outline" onclick="App.showTab('agenda')">Ver Agenda</button>
+                <div class="hero-banner-premium">
+                    <div class="hero-content">
+                        <h1 id="welcome-msg">Bem-vindo à sua jornada, Estudante! 🚀</h1>
+                        <p>Você completou <strong>65%</strong> das metas de hoje. Falta pouco para o topo!</p>
+                        <div class="hero-actions">
+                            <button class="btn-primary-glow" onclick="App.showTab('disciplinas')">Retomar Estudos</button>
+                            <button class="btn-secondary-outline" onclick="App.showTab('cronograma')">Consultar Agenda</button>
                         </div>
                     </div>
-                    <div class="hero-stats">
-                        <div class="mini-stat">
-                            <i class="fa-solid fa-fire"></i>
-                            <span><strong>12</strong> Dias Seguidos</span>
+                    <div class="hero-visual">
+                        <div class="streak-card">
+                            <div class="streak-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+                            <div class="streak-info">
+                                <strong>12 Dias</strong>
+                                <small>Sequência de Foco</small>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="quick-cards">
-                    <div class="q-card">
-                        <div class="q-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
-                        <div class="q-info"><h3>42h</h3><p>Estudadas no mês</p></div>
+                <div class="stats-overview-grid">
+                    <div class="stat-glass-card">
+                        <div class="card-icon blue"><i class="fa-solid fa-stopwatch"></i></div>
+                        <div class="card-data">
+                            <h3>124h</h3>
+                            <p>Foco Total</p>
+                        </div>
                     </div>
-                    <div class="q-card">
-                        <div class="q-icon"><i class="fa-solid fa-circle-check"></i></div>
-                        <div class="q-info"><h3>158</h3><p>Exercícios Feitos</p></div>
+                    <div class="stat-glass-card">
+                        <div class="card-icon emerald"><i class="fa-solid fa-spell-check"></i></div>
+                        <div class="card-data">
+                            <h3>850</h3>
+                            <p>Questões</p>
+                        </div>
                     </div>
-                    <div class="q-card">
-                        <div class="q-icon"><i class="fa-solid fa-bolt"></i></div>
-                        <div class="q-info"><h3>8.5</h3><p>Média Global</p></div>
+                    <div class="stat-glass-card">
+                        <div class="card-icon gold"><i class="fa-solid fa-award"></i></div>
+                        <div class="card-data">
+                            <h3>9.2</h3>
+                            <p>Média Geral</p>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            <!-- ABA 2: DISCIPLINAS (TOTALMENTE REFORMULADA) -->
+            <!-- SECTION: DISCIPLINAS -->
             <section id="tab-disciplinas" class="tab-pane">
-                <header class="section-header">
-                    <div>
-                        <h2 class="title-lg">Módulos de Aprendizagem</h2>
-                        <p class="subtitle">Selecione uma disciplina e o ano letivo para começar.</p>
+                <div class="section-header-modern">
+                    <div class="title-group">
+                        <h2 class="display-title">Módulos de Aprendizagem</h2>
+                        <p>Explore o conteúdo organizado por áreas do conhecimento.</p>
                     </div>
-                    
-                    <!-- NOVO: Seletor de Ano Global -->
-                    <div class="year-filter-pill">
-                        <button class="year-btn active" data-year="1">1º Ano</button>
-                        <button class="year-btn" data-year="2">2º Ano</button>
-                        <button class="year-btn" data-year="3">3º Ano</button>
+                    <div class="filter-controls">
+                        <div class="tab-pill-selector">
+                            <button class="pill active">Ensino Médio</button>
+                            <button class="pill">Vestibular/ENEM</button>
+                        </div>
                     </div>
-                </header>
-
-                <div class="disciplinas-grid" id="subjects-container">
-                    <!-- O JavaScript vai injetar todas as matérias aqui com o novo design -->
+                </div>
+                <div class="disciplinas-grid-v2" id="subjects-container">
+                    <!-- Cards dinâmicos aqui -->
                 </div>
             </section>
 
-            <!-- ABA 3: AGENDA -->
-            <section id="tab-agenda" class="tab-pane">
-                <div class="agenda-container">
-                    <div class="calendar-card">
-                        <div class="calendar-nav">
-                            <h2 id="calendar-month-year">Janeiro 2024</h2>
-                            <div class="nav-arrows">
+            <!-- SECTION: CRONOGRAMA -->
+            <section id="tab-cronograma" class="tab-pane">
+                <div class="section-header-modern">
+                    <h2 class="display-title">Cronograma Inteligente</h2>
+                </div>
+                <div class="cronograma-layout">
+                    <div class="calendar-wrapper-premium">
+                        <div class="calendar-header-v2">
+                            <h3 id="calendar-month-year">Janeiro 2024</h3>
+                            <div class="calendar-nav-btns">
                                 <button onclick="App.changeMonth(-1)"><i class="fa-solid fa-chevron-left"></i></button>
                                 <button onclick="App.changeMonth(1)"><i class="fa-solid fa-chevron-right"></i></button>
                             </div>
                         </div>
-                        <div class="calendar-grid-header">
-                            <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
-                        </div>
-                        <div id="calendar-grid" class="calendar-days"></div>
-                    </div>
-                    
-                    <div class="agenda-sidebar">
-                        <div class="side-card">
-                            <h3><i class="fa-solid fa-list-ul"></i> Próximas Tarefas</h3>
-                            <div id="side-upcoming-list" class="task-list">
-                                <!-- Injetado via JS -->
+                        <div class="calendar-days-grid">
+                            <div class="weekdays-row">
+                                <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
                             </div>
+                            <div id="calendar-grid" class="days-container"></div>
                         </div>
                     </div>
+                    <aside class="agenda-sidebar-v2">
+                        <div class="agenda-card-modern">
+                            <div class="card-head">
+                                <i class="fa-solid fa-clock-rotate-left"></i>
+                                <h4>Próximos Eventos</h4>
+                            </div>
+                            <div id="side-upcoming-list" class="tasks-scroll"></div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- SECTION: VESTIBULAR (Placeholder) -->
+            <section id="tab-vestibular" class="tab-pane">
+                <div class="empty-state-view">
+                    <i class="fa-solid fa-hourglass-start"></i>
+                    <h2>Módulo de Vestibular</h2>
+                    <p>Estamos mapeando os principais editais para você.</p>
+                </div>
+            </section>
+
+            <!-- SECTION: SIMULADOS (Placeholder) -->
+            <section id="tab-simulados" class="tab-pane">
+                <div class="empty-state-view">
+                    <i class="fa-solid fa-vial-virus"></i>
+                    <h2>Módulo de Simulados</h2>
+                    <p>Prepare-se para o teste real com cronômetro e ranking.</p>
                 </div>
             </section>
 
         </main>
     </div>
 
-    <!-- MODAIS (SISTEMA DE JANELAS REVISADO) -->
+    <!-- SISTEMA DE MODAIS (CENTRALIZADOS) -->
     
-    <!-- Modal de Revisão (Onde o conteúdo aparece) -->
-    <div class="modal-blur hidden" id="studyModal">
-        <div class="modal-content-wide">
-            <header class="modal-header">
-                <div class="header-info">
-                    <span class="tag-sm" id="study-subject-tag">Matéria</span>
-                    <h2 id="study-title">Título da Aula</h2>
-                </div>
-                <button class="btn-close" onclick="App.closeStudyModal()"><i class="fa-solid fa-xmark"></i></button>
-            </header>
-            <div class="modal-body scrollable">
-                <div class="study-content-placeholder">
-                    <i class="fa-solid fa-book-open-reader"></i>
-                    <p>Carregando material didático premium...</p>
-                </div>
+    <!-- Modal de Perfil/Settings -->
+    <div class="modal-overlay-blur hidden" id="profileModal">
+        <div class="modal-card-premium">
+            <button class="modal-close-btn" onclick="App.closeProfileModal()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="modal-card-header">
+                <h3>Ajustes de Perfil</h3>
+                <p>Gerencie suas informações e preferências da plataforma.</p>
             </div>
-            <footer class="modal-footer">
-                <button class="btn-secondary" onclick="App.closeStudyModal()">Fechar</button>
-                <button class="btn-primary">Marcar como Lido <i class="fa-solid fa-check"></i></button>
-            </footer>
-        </div>
-    </div>
-
-    <!-- Modal de Agendamento -->
-    <div class="modal-blur hidden" id="eventQuickModal">
-        <div class="modal-card-sm">
-            <header class="modal-header">
-                <h3>Novo Compromisso</h3>
-                <button class="btn-close" onclick="App.closeEventModal()"><i class="fa-solid fa-xmark"></i></button>
-            </header>
-            <div class="modal-body">
-                <div class="input-group">
-                    <label>O que você vai estudar?</label>
-                    <input type="text" id="event-title" placeholder="Ex: Revisão de Termodinâmica">
+            <div class="modal-card-body">
+                <div class="form-group-modern">
+                    <label>Seu Nome Público</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-signature"></i>
+                        <input type="text" id="edit-name" placeholder="Ex: Gabriel Silva">
+                    </div>
                 </div>
-                <div class="input-group">
-                    <label>Data Selecionada</label>
-                    <p id="selected-date-label" class="date-badge">00/00/0000</p>
-                </div>
-                <button class="btn-primary w-100" onclick="App.handleCreateEvent()">Agendar na EstudoTeca</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal Configurações / Perfil -->
-    <div class="modal-blur hidden" id="profileModal">
-        <div class="modal-card-sm">
-            <header class="modal-header">
-                <h3>Configurações de Conta</h3>
-                <button class="btn-close" onclick="App.closeProfileModal()"><i class="fa-solid fa-xmark"></i></button>
-            </header>
-            <div class="modal-body">
-                <div class="input-group">
-                    <label>Nome de Exibição</label>
-                    <input type="text" id="edit-name" class="premium-input">
-                </div>
-                <button class="btn-primary w-100" onclick="App.handleProfileUpdate()">Salvar Alterações</button>
-                <div class="danger-area">
-                    <p>Zona de Perigo</p>
-                    <button class="btn-danger-text" onclick="App.handleAccountDelete()">Excluir minha conta permanentemente</button>
+                <button class="btn-save-premium" onclick="App.handleProfileUpdate()">Atualizar Dados</button>
+                <div class="danger-zone-compact">
+                    <button class="btn-delete-account" onclick="App.handleAccountDelete()">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Excluir Conta
+                    </button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Scripts de Inteligência -->
+    <!-- Modal de Evento (Cronograma) -->
+    <div class="modal-overlay-blur hidden" id="eventQuickModal">
+        <div class="modal-card-premium">
+            <button class="modal-close-btn" onclick="App.closeEventModal()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="modal-card-header">
+                <h3>Agendar Estudo</h3>
+                <p id="selected-date-label">00/00/0000</p>
+            </div>
+            <div class="modal-card-body">
+                <div class="form-group-modern">
+                    <label>Título do Estudo</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-pencil"></i>
+                        <input type="text" id="event-title" placeholder="Ex: Matéria de Física - Ondas">
+                    </div>
+                </div>
+                <button class="btn-save-premium" onclick="App.handleCreateEvent()">Confirmar na Agenda</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
     <script src="js/services.js"></script>
     <script src="js/dashboard.js"></script>
 </body>
