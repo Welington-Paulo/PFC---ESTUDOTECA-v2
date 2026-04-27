@@ -1,52 +1,117 @@
 /* ============================================================
-   css/variables.css - Ajuste de Contraste e Cores SaaS
+   css/variables.css - Design System SaaS Premium (V4.0)
    ============================================================ */
 
 :root {
-    /* --- PALETA SaaS --- */
-    --deep-space: #023047;
-    --navy-dark: #011b29;      /* Fundo da Sidebar */
-    --blue-green: #219ebc;
-    --sky-blue: #8ecae6;
-    --amber: #ffb703;          /* Amarelo EstudoTeca */
-    --tiger: #fb8500;
-    
-    /* --- FUNDO E CONTRASTE (CORRIGIDO) --- */
+    /* --- PALETA DE CORES (SaaS Moderno) --- */
+    --primary: #fbbf24;        /* Âmbar (Energia e Atenção) */
+    --primary-hover: #f59e0b;
+    --secondary: #0f172a;      /* Navy Profundo (Confiança e Foco) */
+    --bg-app: #f8fafc;         /* Cinza Gelo (Descanso Visual) */
     --white: #ffffff;
-    --bg-main: #d1d9e6;        /* Fundo mais escuro para os cards brancos aparecerem */
-    --bg-card: #ffffff;
-    --border: rgba(0, 0, 0, 0.1);
     
-    /* --- TEXTOS --- */
-    --text-main: #1e293b;
-    --text-muted: #64748b;
-    --text-on-dark: #ffffff;   /* Texto SEMPRE branco para fundos escuros */
-
-    /* --- STATUS --- */
-    --success: #10b981;
+    /* --- CORES DE ESTADO --- */
+    --success: #22c55e;
     --danger: #ef4444;
+    --warning: #f59e0b;
+    --info: #3b82f6;
+    
+    /* --- ESCALA DE CINZAS (Controle de Hierarquia) --- */
+    --slate-50: #f8fafc;
+    --slate-100: #f1f5f9;
+    --slate-200: #e2e8f0;
+    --slate-400: #94a3b8;
+    --slate-500: #64748b;
+    --slate-600: #475569;
+    --slate-800: #1e293b;
+    --slate-900: #0f172a;
 
-    /* --- ELEVAÇÃO --- */
-    --shadow-saas: 0 10px 25px -5px rgba(2, 48, 71, 0.15);
-    --shadow-xl: 0 20px 35px -10px rgba(2, 48, 71, 0.2);
-    
-    /* --- CURVAS --- */
-    --radius-lg: 20px;
+    /* --- ELEVAÇÃO E SOMBRAS (Efeito 3D Suave) --- */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --shadow-premium: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+
+    /* --- ARREDONDAMENTOS --- */
+    --radius-sm: 8px;
     --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 32px;
+
+    /* --- FONTES --- */
+    --font-main: 'Plus Jakarta Sans', 'Inter', sans-serif;
     
-    --transition: all 0.3s ease;
+    /* --- TRANSIÇÕES --- */
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* RESET */
+/* ============================================================
+   RESET GLOBAL E PADRONIZAÇÃO
+   ============================================================ */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-    font-family: 'Inter', sans-serif;
-    background-color: var(--bg-main);
-    color: var(--text-main);
+    font-family: var(--font-main);
+    background-color: var(--bg-app);
+    color: var(--slate-800);
+    line-height: 1.5;
     overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5 {
+    color: var(--slate-900);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+button {
+    font-family: var(--font-main);
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: var(--transition);
+}
+
+input, select, textarea {
+    font-family: var(--font-main);
+}
+
+/* Scrollbar Personalizada (Estilo Mac/SaaS) */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-app);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--slate-200);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--slate-400);
+}
+
+/* Classes Utilitárias */
+.text-muted { color: var(--slate-500); }
+.w-100 { width: 100%; }
+.hidden { display: none !important; }
+
+/* Animação de Fade-In para Abas */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.tab-pane.active {
+    animation: fadeIn 0.4s ease-out;
 }

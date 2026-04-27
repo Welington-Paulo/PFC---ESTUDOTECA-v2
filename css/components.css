@@ -1,139 +1,243 @@
 /* ============================================================
-   css/components.css - Componentes SaaS Premium (v3.3 Corrigido)
+   css/components.css - Componentes Premium (V4.0)
    ============================================================ */
 
-/* --- 1. BOTÕES PREMIUM --- */
-.btn {
+/* --- 1. BOTÕES ESTILIZADOS --- */
+.btn-primary {
+    background: var(--primary);
+    color: var(--secondary);
+    padding: 12px 24px;
+    border-radius: var(--radius-md);
+    font-weight: 700;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    padding: 12px 24px;
+    box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    padding: 10px 22px;
     border-radius: var(--radius-md);
     font-weight: 700;
-    font-family: var(--font-main);
-    cursor: pointer;
-    transition: var(--transition);
-    border: none; /* Garante que não tenha borda */
-    font-size: 0.95rem;
-    text-decoration: none;
-    outline: none;
 }
 
-.btn-primary { 
-    background-color: var(--amber) !important; 
-    color: var(--deep-space) !important; 
-    box-shadow: 0 4px 12px rgba(255, 183, 3, 0.3);
-}
-.btn-primary:hover { 
-    background-color: var(--tiger) !important; 
-    color: white !important;
-    transform: translateY(-2px);
+.btn-outline:hover {
+    background: var(--primary);
+    color: var(--secondary);
 }
 
-.btn-secondary { 
-    background-color: #f1f5f9 !important; 
-    color: var(--blue-green) !important; 
-}
-.btn-secondary:hover { background-color: var(--sky-blue) !important; }
-
-/* Botão de Notificação e Ícones (SEM BORDA) */
-.icon-btn-clean, .btn-icon-nav {
-    background: none !important;
-    border: none !important; /* Removido borda conforme pedido */
-    cursor: pointer;
+/* Botão de Fechar Modal */
+.btn-close {
+    background: var(--slate-100);
+    color: var(--slate-600);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: 0.3s;
-    outline: none;
-    padding: 8px;
+    font-size: 1.2rem;
 }
 
-/* --- 2. MODAIS (CORREÇÃO DE TRANSPARÊNCIA) --- */
-.modal-overlay {
+.btn-close:hover {
+    background: var(--danger);
+    color: var(--white);
+}
+
+/* --- 2. INPUTS PREMIUM --- */
+.input-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-group label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--slate-600);
+}
+
+input[type="text"], 
+input[type="email"], 
+input[type="password"] {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--slate-200);
+    background: var(--white);
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.1);
+    outline: none;
+}
+
+/* --- 3. SISTEMA DE NOTIFICAÇÕES (TOASTS) --- */
+#toast-container {
     position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    background: rgba(2, 48, 71, 0.6); /* Escurece o fundo atrás do modal */
-    backdrop-filter: blur(8px);
-    display: none; /* Controlado via JS */
+    top: 30px;
+    right: 30px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.toast {
+    background: var(--white);
+    padding: 16px 24px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-premium);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 300px;
+    border-left: 6px solid var(--primary);
+    animation: slideIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.toast.success { border-left-color: var(--success); }
+.toast.error { border-left-color: var(--danger); }
+.toast.info { border-left-color: var(--info); }
+
+/* --- 4. CALENDÁRIO COMPONENTES --- */
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    padding: 20px;
+}
+
+.day-cell {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    z-index: 2000;
-}
-.modal-overlay.active { display: flex; }
-
-.modal-card {
-    background-color: #ffffff !important; /* BRANCO SÓLIDO */
-    width: 100%;
-    max-width: 450px;
-    padding: 40px;
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-xl);
-    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    border: 1px solid var(--slate-100);
+    cursor: pointer;
+    transition: 0.2s;
+    font-weight: 600;
     position: relative;
 }
 
-.modal-header h3 {
-    color: var(--deep-space);
-    font-size: 1.5rem;
-    margin-bottom: 20px;
+.day-cell:hover {
+    background: var(--slate-50);
+    border-color: var(--primary);
+    transform: scale(1.05);
 }
 
-/* --- 3. AVATARES E ÍCONES --- */
-/* Remove a "aura" e bordas desnecessárias */
-.user-avatar, .user-avatar-sm {
-    border-radius: 12px;
-    border: 2px solid var(--amber); /* Borda limpa */
-    object-fit: cover;
-    background: var(--amber);
+.day-cell.has-event {
+    background: #fffbeb;
+    color: var(--primary-hover);
+    border-color: var(--primary);
 }
 
-.user-avatar { width: 42px; height: 42px; }
-.user-avatar-sm { width: 34px; height: 34px; }
+.ev-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--primary);
+    border-radius: 50%;
+    position: absolute;
+    bottom: 8px;
+}
 
-/* Ícone de lixeira (Remover bordas de botões de ícone) */
-.btn-del-event {
-    background: none !important;
-    border: none !important;
-    color: var(--danger);
-    cursor: pointer;
-    font-size: 1rem;
-    padding: 5px;
+/* --- 5. COMPONENTES DE CARGA (LOADER) --- */
+.loader-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(255,255,255,0.8);
     display: flex;
     align-items: center;
+    justify-content: center;
+    z-index: 10000;
 }
 
-/* --- 4. INPUTS --- */
-.input-field {
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--slate-200);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* --- 6. MODAL ESPECÍFICO --- */
+.modal-card-sm {
+    background: var(--white);
+    padding: 30px;
+    border-radius: var(--radius-lg);
     width: 100%;
-    padding: 14px 18px;
-    border-radius: var(--radius-md);
-    border: 2px solid #f1f5f9;
-    background: #f8fafc;
-    color: var(--text-main);
-    outline: none;
-    transition: 0.3s;
-}
-.input-field:focus {
-    border-color: var(--blue-green);
-    background: #ffffff;
+    max-width: 450px;
+    box-shadow: var(--shadow-premium);
 }
 
-/* --- 5. TEXTOS ESPECÍFICOS --- */
-/* Nome na Sidebar - Corrigido para Branco */
-.u-name {
-    color: #ffffff !important;
+.date-badge {
+    background: var(--slate-100);
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    font-weight: 800;
+    color: var(--secondary);
+    display: inline-block;
+}
+
+.study-content-placeholder {
+    text-align: center;
+    padding: 60px 0;
+    color: var(--slate-400);
+}
+
+.study-content-placeholder i {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+
+/* --- 7. TABS / ANOS SELETOR GLOBAL --- */
+.year-filter-pill {
+    display: flex;
+    background: var(--slate-100);
+    padding: 6px;
+    border-radius: 50px;
+    gap: 5px;
+}
+
+.year-btn {
+    padding: 8px 24px;
+    border-radius: 50px;
+    font-size: 0.85rem;
     font-weight: 700;
-    font-size: 0.95rem;
+    color: var(--slate-500);
+    background: transparent;
 }
 
-.u-greeting {
-    color: var(--text-main);
-    font-size: 0.9rem;
+.year-btn.active {
+    background: var(--white);
+    color: var(--secondary);
+    box-shadow: var(--shadow-sm);
 }
-
-/* Utilitários */
-.text-muted { color: var(--text-muted); font-size: 0.85rem; }
-.hidden { display: none !important; }

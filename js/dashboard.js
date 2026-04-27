@@ -1,124 +1,168 @@
 /* ============================================================
-   js/dashboard.js - Inteligência SaaS Premium EstudoTeca (v3.4)
+   js/dashboard.js - Inteligência SaaS Premium (V4.0)
    ============================================================ */
 
 const App = {
-    currentDate: new Date(), // Controle do calendário
-    selectedDate: null,      // Data para novo evento
-    events: [],              // Cache de eventos da API
+    currentDate: new Date(),
+    selectedDate: null,
+    events: [],
+    
+    // Lista completa de matérias do Ensino Médio
+    subjects: [
+        { id: 'mat', name: 'Matemática', cat: 'exatas', icon: 'fa-calculator' },
+        { id: 'por', name: 'Português', cat: 'linguagens', icon: 'fa-language' },
+        { id: 'fis', name: 'Física', cat: 'exatas', icon: 'fa-atom' },
+        { id: 'qui', name: 'Química', cat: 'exatas', icon: 'fa-flask-vial' },
+        { id: 'bio', name: 'Biologia', cat: 'biologicas', icon: 'fa-dna' },
+        { id: 'his', name: 'História', cat: 'humanas', icon: 'fa-scroll' },
+        { id: 'geo', name: 'Geografia', cat: 'humanas', icon: 'fa-earth-americas' },
+        { id: 'fil', name: 'Filosofia', cat: 'humanas', icon: 'fa-brain' },
+        { id: 'soc', name: 'Sociologia', cat: 'humanas', icon: 'fa-users-rectangle' },
+        { id: 'ing', name: 'Inglês', cat: 'linguagens', icon: 'fa-comment-dots' },
+        { id: 'art', name: 'Artes', cat: 'linguagens', icon: 'fa-palette' }
+    ],
 
     // 1. INICIALIZAÇÃO
     async init() {
-        console.log("🚀 EstudoTeca SaaS Engine V3.4 Ativa...");
+        console.log("🚀 EstudoTeca Engine V4.0 Iniciada...");
         
-        // Bloqueio de Segurança (JWT Guard)
-        if (!localStorage.getItem('token') || localStorage.getItem('isLogged') !== 'true') {
+        // Proteção de Login
+        if (!localStorage.getItem('token')) {
             window.location.href = 'login.html';
             return;
         }
 
         this.loadUserData();
-        this.loadSubjects();
+        this.renderAllSubjects();
+        this.setupEventListeners();
         
-        // Carrega a aba salva ou inicia no Dashboard
+        // Inicia na aba padrão
         const lastTab = localStorage.getItem('lastTab') || 'inicio';
         this.showTab(lastTab);
 
-        // Sincroniza Agenda e Notificações
+        // Carrega Agenda
         await this.fetchEvents();
-
-        // Configura eventos de clique globais
-        this.setupGlobalEvents();
     },
 
-    // 2. CARREGAR DADOS DO USUÁRIO (SaaS Dynamic UI)
+    // 2. CARREGAR DADOS DO USUÁRIO
     loadUserData() {
         const name = localStorage.getItem('user_name') || 'Estudante';
-        const firstName = name.split(' ')[0];
-
-        // Atualiza elementos de texto
         document.getElementById('sidebar-user-name').innerText = name;
-        document.getElementById('header-user-name').innerText = firstName;
-        
-        const welcomeMsg = document.getElementById('welcome-msg');
-        if (welcomeMsg) welcomeMsg.innerText = `Bem-vindo de volta, ${firstName}! 🚀`;
-        
         document.getElementById('edit-name').value = name;
         
-        // Gera Avatar SaaS Nítido (UI-Avatars)
-        const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=ffb703&color=023047&bold=true&size=128`;
-        
-        const sidebarImg = document.getElementById('sidebar-avatar-img');
-        const headerImg = document.getElementById('header-avatar-img');
-        
-        if(sidebarImg) sidebarImg.src = avatarUrl;
-        if(headerImg) headerImg.src = avatarUrl;
+        const firstName = name.split(' ')[0];
+        const welcomeMsg = document.getElementById('welcome-msg');
+        if (welcomeMsg) welcomeMsg.innerText = `Olá, ${firstName}! 👋`;
+
+        // Avatar Dinâmico
+        const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=fbbf24&color=0f172a&bold=true`;
+        document.getElementById('sidebar-avatar-img').src = avatarUrl;
     },
 
-    // 3. LOGICA DA AGENDA (FILTRAGEM E NOTIFICAÇÕES)
+    // 3. RENDERIZAR DISCIPLINAS (O GRANDE DIFERENCIAL)
+    renderAllSubjects() {
+        const container = document.getElementById('subjects-container');
+        if (!container) return;
+
+        container.innerHTML = this.subjects.map(subject => `
+            <div class="subject-card" data-category="${subject.cat}">
+                <div class="subject-info">
+                    <div class="subject-icon ${subject.cat}">
+                        <i class="fa-solid ${subject.icon}"></i>
+                    </div>
+                    <div class="subject-text">
+                        <h3>${subject.name}</h3>
+                        <span>Área: ${subject.cat.toUpperCase()}</span>
+                    </div>
+                </div>
+
+                <div class="progress-box">
+                    <div class="progress-bar-bg">
+                        <div class="progress-fill" style="width: ${Math.floor(Math.random() * 100)}%"></div>
+                    </div>
+                    <span class="progress-label">Progresso do Módulo</span>
+                </div>
+
+                <!-- Seletor de Ano dentro da Matéria -->
+                <div class="year-selector" id="year-for-${subject.id}">
+                    <button class="btn-year-sm active" onclick="App.setSubjectYear('${subject.id}', 1)">1º Ano</button>
+                    <button class="btn-year-sm" onclick="App.setSubjectYear('${subject.id}', 2)">2º Ano</button>
+                    <button class="btn-year-sm" onclick="App.setSubjectYear('${subject.id}', 3)">3º Ano</button>
+                </div>
+
+                <div class="subject-footer">
+                    <button class="btn-study" onclick="App.openActivities('${subject.name}')">
+                        Estudar <i class="fa-solid fa-laptop-code"></i>
+                    </button>
+                    <button class="btn-review" onclick="App.openReview('${subject.name}')">
+                        Revisão
+                    </button>
+                </div>
+            </div>
+        `).join('');
+    },
+
+    // Trocar o ano de uma matéria específica
+    setSubjectYear(subjectId, year) {
+        const container = document.getElementById(`year-for-${subjectId}`);
+        const buttons = container.querySelectorAll('.btn-year-sm');
+        
+        buttons.forEach((btn, index) => {
+            if (index === year - 1) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+
+        notify(`${year}º Ano selecionado para esta matéria.`);
+    },
+
+    // 4. SISTEMA DE MODAIS E AÇÕES
+    openActivities(subjectName) {
+        notify(`Abrindo Atividades de ${subjectName}...`, 'info');
+        // Aqui você pode redirecionar para uma página de exercícios ou abrir um modal
+        this.showTab('atividades'); 
+    },
+
+    openReview(subjectName) {
+        const modal = document.getElementById('studyModal');
+        document.getElementById('study-subject-tag').innerText = "Módulo de Revisão";
+        document.getElementById('study-title').innerText = `Revisando Conteúdo: ${subjectName}`;
+        
+        modal.classList.remove('hidden');
+    },
+
+    closeStudyModal() {
+        document.getElementById('studyModal').classList.add('hidden');
+    },
+
+    // 5. NAVEGAÇÃO DE ABAS
+    showTab(tabId) {
+        document.querySelectorAll('.tab-pane').forEach(tab => tab.classList.remove('active'));
+        document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+
+        const targetTab = document.getElementById(`tab-${tabId}`);
+        if (targetTab) targetTab.classList.add('active');
+
+        // Marca o item da sidebar como ativo
+        const navItems = document.querySelectorAll('.nav-item');
+        navItems.forEach(item => {
+            if (item.getAttribute('onclick').includes(tabId)) {
+                item.classList.add('active');
+            }
+        });
+
+        localStorage.setItem('lastTab', tabId);
+        if (tabId === 'agenda') this.renderCalendar();
+    },
+
+    // 6. AGENDA E CALENDÁRIO
     async fetchEvents() {
         try {
             this.events = await apiService.getEvents();
             this.renderCalendar();
-            this.renderAgendaPanels();
-            this.renderNotifDropdown();
-        } catch (error) {
-            console.error("Erro na agenda:", error);
-        }
+            this.renderUpcomingTasks();
+        } catch (e) { console.error("Erro ao carregar agenda"); }
     },
 
-    renderAgendaPanels() {
-        const today = new Date().toISOString().split('T')[0];
-        const todayList = document.getElementById('side-today-list');
-        const upcomingList = document.getElementById('side-upcoming-list');
-        if (!todayList || !upcomingList) return;
-
-        const eventsToday = this.events.filter(ev => ev.date === today);
-        const eventsUpcoming = this.events.filter(ev => ev.date > today);
-
-        const template = (ev) => `
-            <div class="side-item">
-                <div>
-                    <strong>${ev.title}</strong>
-                    <span>${ev.date.split('-').reverse().join('/')}</span>
-                </div>
-                <button class="btn-del-event" onclick="App.handleDeleteEvent('${ev._id}')">
-                    <i class="fa-solid fa-trash-can"></i>
-                </button>
-            </div>
-        `;
-
-        todayList.innerHTML = eventsToday.length ? eventsToday.map(template).join('') : '<p class="text-muted">Nada para hoje.</p>';
-        upcomingList.innerHTML = eventsUpcoming.length ? eventsUpcoming.map(template).join('') : '<p class="text-muted">Sem compromissos.</p>';
-        
-        // Bolinha de notificação
-        const dot = document.getElementById('notif-dot');
-        if (eventsToday.length > 0) dot.classList.remove('hidden');
-        else dot.classList.add('hidden');
-    },
-
-    renderNotifDropdown() {
-        const list = document.getElementById('notif-list');
-        if (!list) return;
-
-        const today = new Date().toISOString().split('T')[0];
-        const todayEvs = this.events.filter(ev => ev.date === today);
-        const nextEvs = this.events.filter(ev => ev.date > today).slice(0, 3);
-
-        let html = '';
-        if (todayEvs.length) {
-            html += `<p style="font-size:0.65rem; font-weight:800; color:var(--tiger); margin-bottom:8px">PARA HOJE</p>`;
-            html += todayEvs.map(ev => `<div class="notif-item today"><strong>${ev.title}</strong></div>`).join('');
-        }
-        if (nextEvs.length) {
-            html += `<p style="font-size:0.65rem; font-weight:800; color:var(--blue-green); margin:12px 0 8px">EM BREVE</p>`;
-            html += nextEvs.map(ev => `<div class="notif-item"><strong>${ev.title}</strong><span>${ev.date.split('-').reverse().slice(0,2).join('/')}</span></div>`).join('');
-        }
-
-        list.innerHTML = html || '<p class="text-muted">Nenhum aviso pendente.</p>';
-    },
-
-    // 4. CALENDÁRIO VISUAL
     renderCalendar() {
         const grid = document.getElementById('calendar-grid');
         const label = document.getElementById('calendar-month-year');
@@ -127,151 +171,124 @@ const App = {
         grid.innerHTML = '';
         const year = this.currentDate.getFullYear();
         const month = this.currentDate.getMonth();
-
         const monthNames = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+        
         label.innerText = `${monthNames[month]} ${year}`;
 
         const firstDay = new Date(year, month, 1).getDay();
         const daysInMonth = new Date(year, month + 1, 0).getDate();
-        const todayStr = new Date().toISOString().split('T')[0];
 
         for (let i = 0; i < firstDay; i++) {
-            grid.innerHTML += `<div class="day-cell not-current"></div>`;
+            grid.innerHTML += `<div class="day-cell empty"></div>`;
         }
 
         for (let day = 1; day <= daysInMonth; day++) {
             const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-            const isToday = dateStr === todayStr;
-            const dayEvents = this.events.filter(ev => ev.date === dateStr);
-            const eventHtml = dayEvents.map(ev => `<div class="event-tag">${ev.title}</div>`).join('');
-
-            const cell = document.createElement('div');
-            cell.className = `day-cell ${isToday ? 'today' : ''}`;
-            cell.innerHTML = `<span class="day-number">${day}</span>${eventHtml}`;
-            cell.onclick = () => this.openEventModal(dateStr);
-            grid.appendChild(cell);
+            const hasEvent = this.events.some(ev => ev.date === dateStr);
+            
+            const dayEl = document.createElement('div');
+            dayEl.className = `day-cell ${hasEvent ? 'has-event' : ''}`;
+            dayEl.innerHTML = `<span>${day}</span>${hasEvent ? '<div class="ev-dot"></div>' : ''}`;
+            dayEl.onclick = () => this.openEventModal(dateStr);
+            grid.appendChild(dayEl);
         }
     },
 
-    changeMonth(offset) {
-        this.currentDate.setMonth(this.currentDate.getMonth() + offset);
-        this.renderCalendar();
+    renderUpcomingTasks() {
+        const list = document.getElementById('side-upcoming-list');
+        if (!list) return;
+
+        if (this.events.length === 0) {
+            list.innerHTML = '<p class="text-muted">Nenhum estudo agendado.</p>';
+            return;
+        }
+
+        list.innerHTML = this.events.slice(0, 5).map(ev => `
+            <div class="task-item">
+                <div class="task-info">
+                    <strong>${ev.title}</strong>
+                    <small>${ev.date.split('-').reverse().join('/')}</small>
+                </div>
+                <button onclick="App.handleDeleteEvent('${ev._id}')"><i class="fa-solid fa-trash"></i></button>
+            </div>
+        `).join('');
     },
 
-    // 5. NAVEGAÇÃO E ACORDIONS
-    showTab(tabId) {
-        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
-        document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+    // 7. EVENTOS E CONFIGURAÇÕES
+    setupEventListeners() {
+        // Toggle Sidebar Profile
+        const profileCard = document.getElementById('sidebarProfileAccordion');
+        if (profileCard) {
+            profileCard.addEventListener('click', (e) => {
+                e.stopPropagation();
+                profileCard.classList.toggle('active');
+            });
+        }
 
-        const target = document.getElementById(`tab-${tabId}`);
-        if (target) target.classList.add('active');
-
-        const link = document.querySelector(`.nav-link[onclick*="'${tabId}'"]`);
-        if (link) link.classList.add('active');
-
-        localStorage.setItem('lastTab', tabId);
-        if (tabId === 'agenda') this.renderCalendar();
-    },
-
-    toggleAccordion(id) {
-        const acc = document.getElementById(id);
-        const isOpen = acc.classList.contains('active');
-        document.querySelectorAll('.profile-accordion').forEach(a => a.classList.remove('active'));
-        if (!isOpen) acc.classList.add('active');
+        // Fechar menus ao clicar fora
+        document.addEventListener('click', () => {
+            if (profileCard) profileCard.classList.remove('active');
+        });
     },
 
     toggleNotifDropdown() {
         document.getElementById('notifDropdown').classList.toggle('active');
     },
 
-    setupGlobalEvents() {
-        document.addEventListener('click', (e) => {
-            if (!e.target.closest('.profile-accordion')) {
-                document.querySelectorAll('.profile-accordion').forEach(a => a.classList.remove('active'));
-            }
-            if (!e.target.closest('.notif-wrapper')) {
-                const drop = document.getElementById('notifDropdown');
-                if(drop) drop.classList.remove('active');
-            }
-        });
+    openEventModal(date) {
+        this.selectedDate = date;
+        document.getElementById('selected-date-label').innerText = date.split('-').reverse().join('/');
+        document.getElementById('eventQuickModal').classList.remove('hidden');
     },
 
-    // 6. CRUD E MODAIS
+    closeEventModal() {
+        document.getElementById('eventQuickModal').classList.add('hidden');
+    },
+
     async handleCreateEvent() {
         const title = document.getElementById('event-title').value;
-        if (!title) return notify("Defina um assunto para o estudo.", "error");
+        if (!title) return notify("Diga o que vai estudar!", "error");
+
         try {
             await apiService.createEvent({ title, date: this.selectedDate });
-            notify("Agenda atualizada!", "success");
+            notify("Estudo agendado com sucesso!");
             this.closeEventModal();
-            await this.fetchEvents();
-        } catch (error) { notify(error.message, "error"); }
+            this.fetchEvents();
+        } catch (e) { notify("Erro ao agendar", "error"); }
     },
 
     async handleDeleteEvent(id) {
-        if (!confirm("Excluir este compromisso?")) return;
+        if (!confirm("Remover este compromisso?")) return;
         try {
             await apiService.deleteEvent(id);
-            notify("Removido.");
-            await this.fetchEvents();
-        } catch (error) { notify(error.message, "error"); }
+            notify("Compromisso removido.");
+            this.fetchEvents();
+        } catch (e) { notify("Erro ao excluir", "error"); }
     },
 
-    openEventModal(dateStr) {
-        this.selectedDate = dateStr;
-        document.getElementById('selected-date-label').innerText = dateStr.split('-').reverse().join('/');
-        document.getElementById('eventQuickModal').classList.add('active');
-    },
-
-    closeEventModal() { document.getElementById('eventQuickModal').classList.remove('active'); },
-    openConfigModal() { document.getElementById('configModal').classList.add('active'); },
-    closeConfigModal() { document.getElementById('configModal').classList.remove('active'); },
-    openProfileModal() { document.getElementById('profileModal').classList.add('active'); },
-    closeProfileModal() { document.getElementById('profileModal').classList.remove('active'); },
+    openProfileModal() { document.getElementById('profileModal').classList.remove('hidden'); },
+    closeProfileModal() { document.getElementById('profileModal').classList.add('hidden'); },
 
     async handleProfileUpdate() {
-        const newName = document.getElementById('edit-name').value;
+        const name = document.getElementById('edit-name').value;
+        const id = localStorage.getItem('user_id');
         try {
-            await apiService.updateProfile(localStorage.getItem('user_id'), newName);
-            notify("Perfil atualizado!", "success");
+            await apiService.updateProfile(id, name);
+            notify("Perfil atualizado!");
             this.loadUserData();
             this.closeProfileModal();
-        } catch (error) { notify(error.message, "error"); }
+        } catch (e) { notify("Erro ao atualizar", "error"); }
     },
 
     async handleAccountDelete() {
-        if (!confirm("⚠️ Deletar sua conta removerá todos os seus dados. Confirmar?")) return;
+        if (!confirm("⚠️ ATENÇÃO: Isso apagará TUDO. Deseja continuar?")) return;
+        const id = localStorage.getItem('user_id');
         try {
-            await apiService.deleteAccount(localStorage.getItem('user_id'));
-            notify("Até a próxima!");
-            setTimeout(() => apiService.logout(), 1500);
-        } catch (error) { notify(error.message, "error"); }
-    },
-
-    // 7. CARREGAMENTO DE DISCIPLINAS SaaS
-    loadSubjects() {
-        const grid = document.getElementById('disciplinas-grid');
-        if (!grid) return;
-        const materias = [
-            { n: 'Biologia', i: 'dna', c: 'bio', p: 65 },
-            { n: 'Matemática', i: 'calculator', c: 'math', p: 30 },
-            { n: 'Física', i: 'atom', c: 'math', p: 50 },
-            { n: 'História', i: 'scroll', c: 'bio', p: 75 }
-        ];
-        grid.innerHTML = materias.map(m => `
-            <div class="subject-card">
-                <div class="subject-head">
-                    <div class="subject-icon ${m.c}"><i class="fa-solid fa-${m.i}"></i></div>
-                    <h3>${m.n}</h3>
-                </div>
-                <div class="progress-container"><div class="progress-bar" style="width: ${m.p}%"></div></div>
-                <div class="subject-actions">
-                    <button class="btn btn-primary" style="flex:1">Estudar</button>
-                    <button class="btn btn-secondary" style="flex:1">Revisão</button>
-                </div>
-            </div>
-        `).join('');
+            await apiService.deleteAccount(id);
+            apiService.logout();
+        } catch (e) { notify("Erro ao excluir", "error"); }
     }
 };
 
+// Inicializa o App quando o DOM carregar
 document.addEventListener('DOMContentLoaded', () => App.init());
