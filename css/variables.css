@@ -1,0 +1,52 @@
+/* ============================================================
+   css/variables.css - Ajuste de Contraste e Cores SaaS
+   ============================================================ */
+
+:root {
+    /* --- PALETA SaaS --- */
+    --deep-space: #023047;
+    --navy-dark: #011b29;      /* Fundo da Sidebar */
+    --blue-green: #219ebc;
+    --sky-blue: #8ecae6;
+    --amber: #ffb703;          /* Amarelo EstudoTeca */
+    --tiger: #fb8500;
+    
+    /* --- FUNDO E CONTRASTE (CORRIGIDO) --- */
+    --white: #ffffff;
+    --bg-main: #d1d9e6;        /* Fundo mais escuro para os cards brancos aparecerem */
+    --bg-card: #ffffff;
+    --border: rgba(0, 0, 0, 0.1);
+    
+    /* --- TEXTOS --- */
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --text-on-dark: #ffffff;   /* Texto SEMPRE branco para fundos escuros */
+
+    /* --- STATUS --- */
+    --success: #10b981;
+    --danger: #ef4444;
+
+    /* --- ELEVAÇÃO --- */
+    --shadow-saas: 0 10px 25px -5px rgba(2, 48, 71, 0.15);
+    --shadow-xl: 0 20px 35px -10px rgba(2, 48, 71, 0.2);
+    
+    /* --- CURVAS --- */
+    --radius-lg: 20px;
+    --radius-md: 12px;
+    
+    --transition: all 0.3s ease;
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    overflow-x: hidden;
+}

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EstudoTeca | Dashboard Premium</title>
+    
+    <!-- Fontes e Ícones -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- CSS EstudoTeca -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+    <!-- Container de Notificações (Toast) -->
+    <div id="toast-container"></div>
+
+    <!-- SIDEBAR SaaS -->
+    <aside class="sidebar">
+        <div class="sidebar-top">
+            <div class="logo-container">
+                <img src="assets/logo-branca.png" alt="EstudoTeca" class="site-logo">
+            </div>
+            
+            <nav class="nav-menu">
+                <small class="nav-label">Navegação</small>
+                <a href="javascript:void(0)" class="nav-link active" onclick="App.showTab('inicio')">
+                    <i class="fa-solid fa-house-chimney"></i> <span>Início</span>
+                </a>
+                <a href="javascript:void(0)" class="nav-link" onclick="App.showTab('disciplinas')">
+                    <i class="fa-solid fa-book-open"></i> <span>Disciplinas</span>
+                </a>
+                <a href="javascript:void(0)" class="nav-link" onclick="App.showTab('vestibular')">
+                    <i class="fa-solid fa-graduation-cap"></i> <span>Vestibular</span>
+                </a>
+                <a href="javascript:void(0)" class="nav-link" onclick="App.showTab('agenda')">
+                    <i class="fa-solid fa-calendar-days"></i> <span>Agenda</span>
+                </a>
+                <a href="javascript:void(0)" class="nav-link" onclick="App.showTab('atividades')">
+                    <i class="fa-solid fa-list-check"></i> <span>Atividades</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+            <!-- Botão Configurações -->
+            <button class="nav-link btn-config-nav" onclick="App.openConfigModal()">
+                <i class="fa-solid fa-sliders"></i> <span>Configurações</span>
+            </button>
+
+            <!-- Menu Sanfona Perfil Sidebar -->
+            <div class="profile-accordion" id="sidebarProfileAccordion">
+                <div class="accordion-header" onclick="App.toggleAccordion('sidebarProfileAccordion')">
+                    <img src="" alt="Avatar" class="user-avatar" id="sidebar-avatar-img">
+                    <div class="u-info">
+                        <span class="u-name" id="sidebar-user-name">Carregando...</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-up arrow-icon"></i>
+                </div>
+                <div class="accordion-body">
+                    <div class="accordion-inner">
+                        <a href="javascript:void(0)" onclick="App.openProfileModal()"><i class="fa-solid fa-user-pen"></i> Editar</a>
+                        <a href="javascript:void(0)" onclick="apiService.logout()"><i class="fa-solid fa-repeat"></i> Trocar</a>
+                        <a href="javascript:void(0)" class="logout-link" onclick="apiService.logout()"><i class="fa-solid fa-power-off"></i> Sair</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- CONTAINER PRINCIPAL -->
+    <div class="app-container">
+        
+        <!-- HEADER (Barra Superior) -->
+        <header class="main-header">
+            <div class="header-left">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Pesquisar em seus estudos...">
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <!-- Dropdown de Notificações -->
+                <div class="notif-wrapper">
+                    <button class="icon-btn-clean" id="notif-trigger" onclick="App.toggleNotifDropdown()">
+                        <i class="fa-solid fa-bell"></i>
+                        <span class="notif-dot hidden" id="notif-dot"></span>
+                    </button>
+                    <div class="notif-dropdown card" id="notifDropdown">
+                        <header><h4>Avisos Recentes</h4></header>
+                        <div id="notif-list" class="notif-list">
+                            <p class="text-muted">Tudo limpo por aqui.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="header-divider"></div>
+
+                <!-- Menu Perfil Header (Dropdown) -->
+                <div class="profile-accordion header-version" id="headerProfileAccordion">
+                    <div class="accordion-header" onclick="App.toggleAccordion('headerProfileAccordion')">
+                        <span class="u-greeting">Olá, <strong id="header-user-name">...</strong></span>
+                        <img src="" alt="Avatar" class="user-avatar-sm" id="header-avatar-img">
+                        <i class="fa-solid fa-chevron-down arrow-icon"></i>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="dropdown-content">
+                            <a href="javascript:void(0)" onclick="App.openProfileModal()"><i class="fa-solid fa-user-pen"></i> Perfil</a>
+                            <a href="javascript:void(0)" onclick="App.openConfigModal()"><i class="fa-solid fa-gear"></i> Ajustes</a>
+                            <div class="menu-divider"></div>
+                            <a href="javascript:void(0)" class="logout-header-link" onclick="apiService.logout()">
+                                <i class="fa-solid fa-right-from-bracket"></i> Sair da Conta
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            
+            <!-- 1. ABA INÍCIO -->
+            <section id="tab-inicio" class="tab-content active">
+                <div class="hero-premium">
+                    <div class="hero-info">
+                        <h1 id="welcome-msg">Bem-vindo à EstudoTeca! 🚀</h1>
+                        <p>Faltam <strong>85 dias</strong> para o ENEM. Sua jornada rumo ao topo continua agora.</p>
+                        <button class="btn btn-primary" onclick="App.showTab('agenda')">Ver Calendário</button>
+                    </div>
+                    <div class="hero-decoration"></div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-fire"></i></div>
+                        <div><h3>15 Dias</h3><p>Sequência</p></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-clock"></i></div>
+                        <div><h3>124h</h3><p>Tempo de Foco</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. ABA DISCIPLINAS (Design Grid SaaS) -->
+            <section id="tab-disciplinas" class="tab-content">
+                <div class="section-header-row">
+                    <h2 class="section-title">Minhas Disciplinas</h2>
+                    <p class="text-muted">Acompanhe seu desempenho por matéria.</p>
+                </div>
+                <div class="grid-layout" id="disciplinas-grid">
+                    <!-- Cards de Disciplinas Estilo SaaS gerados pelo JS -->
+                </div>
+            </section>
+
+            <!-- 3. ABA AGENDA (CALENDÁRIO + SIDEBAR) -->
+            <section id="tab-agenda" class="tab-content">
+                <h2 class="section-title">Calendário Inteligente</h2>
+                <div class="agenda-layout">
+                    <div class="calendar-main">
+                        <div class="calendar-header-box">
+                            <div class="calendar-controls">
+                                <button class="btn-icon-nav" onclick="App.changeMonth(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+                                <h3 id="calendar-month-year">...</h3>
+                                <button class="btn-icon-nav" onclick="App.changeMonth(1)"><i class="fa-solid fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+                        <div class="calendar-wrapper card">
+                            <div class="calendar-weekdays">
+                                <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+                            </div>
+                            <div id="calendar-grid" class="calendar-grid"></div>
+                        </div>
+                    </div>
+                    
+                    <aside class="agenda-sidebar">
+                        <div class="side-panel card">
+                            <header class="panel-header">
+                                <i class="fa-solid fa-calendar-day"></i>
+                                <h4>Agenda de Hoje</h4>
+                            </header>
+                            <div id="side-today-list" class="side-list"></div>
+                        </div>
+                        <div class="side-panel card">
+                            <header class="panel-header">
+                                <i class="fa-solid fa-calendar-week"></i>
+                                <h4>Próximos Dias</h4>
+                            </header>
+                            <div id="side-upcoming-list" class="side-list"></div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- MODAIS ATUALIZADOS -->
+    <div class="modal-overlay" id="eventQuickModal">
+        <div class="modal-card">
+            <header class="modal-header"><h3>Agendar Estudo</h3><i class="fa-solid fa-xmark close-icon" onclick="App.closeEventModal()"></i></header>
+            <div class="modal-body">
+                <p id="selected-date-label" class="selected-date-display">--/--/--</p>
+                <div class="form-group">
+                    <label>Assunto do Estudo</label>
+                    <input type="text" id="event-title" class="input-field" placeholder="Ex: Matéria de Física">
+                </div>
+                <button class="btn btn-primary" style="width: 100%;" onclick="App.handleCreateEvent()">Agendar Agora</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="configModal">
+        <div class="modal-card">
+            <header class="modal-header"><h3>Configurações</h3><i class="fa-solid fa-xmark close-icon" onclick="App.closeConfigModal()"></i></header>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Método de Estudo</label>
+                    <select class="input-field"><option>Pomodoro</option><option>Revisão Ativa</option></select>
+                </div>
+                <button class="btn btn-primary" style="width:100%" onclick="App.closeConfigModal()">Salvar Preferências</button>
+                <div class="danger-zone-box">
+                    <p>Zona Crítica</p>
+                    <button class="btn-text-danger" onclick="App.handleAccountDelete()">Excluir minha conta permanentemente</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="profileModal">
+        <div class="modal-card">
+            <header class="modal-header"><h3>Editar Perfil</h3><i class="fa-solid fa-xmark close-icon" onclick="App.closeProfileModal()"></i></header>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Novo Nome</label>
+                    <input type="text" id="edit-name" class="input-field">
+                </div>
+                <button class="btn btn-primary" style="width: 100%;" onclick="App.handleProfileUpdate()">Salvar Alterações</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/services.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

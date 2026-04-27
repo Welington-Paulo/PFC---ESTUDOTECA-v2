@@ -1,0 +1,139 @@
+/* ============================================================
+   css/components.css - Componentes SaaS Premium (v3.3 Corrigido)
+   ============================================================ */
+
+/* --- 1. BOTÕES PREMIUM --- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 24px;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    font-family: var(--font-main);
+    cursor: pointer;
+    transition: var(--transition);
+    border: none; /* Garante que não tenha borda */
+    font-size: 0.95rem;
+    text-decoration: none;
+    outline: none;
+}
+
+.btn-primary { 
+    background-color: var(--amber) !important; 
+    color: var(--deep-space) !important; 
+    box-shadow: 0 4px 12px rgba(255, 183, 3, 0.3);
+}
+.btn-primary:hover { 
+    background-color: var(--tiger) !important; 
+    color: white !important;
+    transform: translateY(-2px);
+}
+
+.btn-secondary { 
+    background-color: #f1f5f9 !important; 
+    color: var(--blue-green) !important; 
+}
+.btn-secondary:hover { background-color: var(--sky-blue) !important; }
+
+/* Botão de Notificação e Ícones (SEM BORDA) */
+.icon-btn-clean, .btn-icon-nav {
+    background: none !important;
+    border: none !important; /* Removido borda conforme pedido */
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+    outline: none;
+    padding: 8px;
+}
+
+/* --- 2. MODAIS (CORREÇÃO DE TRANSPARÊNCIA) --- */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(2, 48, 71, 0.6); /* Escurece o fundo atrás do modal */
+    backdrop-filter: blur(8px);
+    display: none; /* Controlado via JS */
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+.modal-overlay.active { display: flex; }
+
+.modal-card {
+    background-color: #ffffff !important; /* BRANCO SÓLIDO */
+    width: 100%;
+    max-width: 450px;
+    padding: 40px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    border: 1px solid var(--border);
+    position: relative;
+}
+
+.modal-header h3 {
+    color: var(--deep-space);
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+/* --- 3. AVATARES E ÍCONES --- */
+/* Remove a "aura" e bordas desnecessárias */
+.user-avatar, .user-avatar-sm {
+    border-radius: 12px;
+    border: 2px solid var(--amber); /* Borda limpa */
+    object-fit: cover;
+    background: var(--amber);
+}
+
+.user-avatar { width: 42px; height: 42px; }
+.user-avatar-sm { width: 34px; height: 34px; }
+
+/* Ícone de lixeira (Remover bordas de botões de ícone) */
+.btn-del-event {
+    background: none !important;
+    border: none !important;
+    color: var(--danger);
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+}
+
+/* --- 4. INPUTS --- */
+.input-field {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    border: 2px solid #f1f5f9;
+    background: #f8fafc;
+    color: var(--text-main);
+    outline: none;
+    transition: 0.3s;
+}
+.input-field:focus {
+    border-color: var(--blue-green);
+    background: #ffffff;
+}
+
+/* --- 5. TEXTOS ESPECÍFICOS --- */
+/* Nome na Sidebar - Corrigido para Branco */
+.u-name {
+    color: #ffffff !important;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.u-greeting {
+    color: var(--text-main);
+    font-size: 0.9rem;
+}
+
+/* Utilitários */
+.text-muted { color: var(--text-muted); font-size: 0.85rem; }
+.hidden { display: none !important; }

@@ -1,0 +1,186 @@
+/* ============================================================
+   css/global.css - Estrutura e Efeitos Visuais SaaS
+   ============================================================ */
+
+/* --- EFEITO DE FUNDO (BLOBS ANIMADOS) --- */
+/* Isso remove a sensação de "vazio" e dá autenticidade ao design */
+body::before, body::after {
+    content: '';
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: -1;
+    opacity: 0.15;
+    pointer-events: none;
+    animation: floatBlobs 20s infinite alternate ease-in-out;
+}
+
+body::before {
+    background: var(--blue-green);
+    top: -100px;
+    left: -100px;
+}
+
+body::after {
+    background: var(--amber);
+    bottom: -100px;
+    right: -100px;
+    animation-delay: -5s;
+}
+
+@keyframes floatBlobs {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(100px, 150px) scale(1.2); }
+}
+
+/* --- ESTRUTURA DE LAYOUT --- */
+body {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar Fixa */
+.sidebar {
+    width: 280px;
+    height: 100vh;
+    background-color: var(--navy-dark);
+    position: fixed;
+    left: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 30px 20px;
+    z-index: 1000;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Container do App */
+.app-container {
+    margin-left: 280px; /* Alinhado com a largura da sidebar */
+    width: calc(100% - 280px);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header Superior Translúcido (Glassmorphism) */
+.main-header {
+    height: 75px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    position: sticky;
+    top: 0;
+    z-index: 900;
+}
+
+/* --- CONTEÚDO PRINCIPAL --- */
+.main-content {
+    padding: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* --- SISTEMA DE ABAS (TABS) --- */
+.tab-content {
+    display: none;
+    animation: tabFadeIn 0.4s ease-out forwards;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes tabFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- SIDEBAR: ESTILO DOS MENUS --- */
+.nav-label {
+    color: rgba(255, 255, 255, 0.25);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin: 25px 0 12px 15px;
+    display: block;
+    text-transform: uppercase;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.5);
+    padding: 12px 18px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 6px;
+    transition: var(--transition);
+    font-weight: 500;
+}
+
+.nav-link i {
+    font-size: 1.1rem;
+    width: 24px;
+    text-align: center;
+}
+
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--white);
+    transform: translateX(5px);
+}
+
+.nav-link.active {
+    background: var(--amber);
+    color: var(--navy-dark);
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(255, 183, 3, 0.2);
+}
+
+/* Badge de Notificação */
+.notif-badge {
+    background: var(--tiger);
+    color: var(--white);
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: auto;
+    font-weight: 800;
+    box-shadow: 0 4px 10px rgba(251, 133, 0, 0.4);
+}
+
+/* --- SISTEMA DE TOASTS --- */
+#toast-container {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* --- RESPONSIVIDADE SaaS --- */
+@media (max-width: 1024px) {
+    .sidebar { width: 90px; padding: 25px 12px; }
+    .nav-label, .nav-link span, .u-info, .user-sidebar-profile i, .site-logo { display: none; }
+    .app-container { margin-left: 90px; width: calc(100% - 90px); }
+    .nav-link { justify-content: center; padding: 15px; }
+    .nav-link i { font-size: 1.4rem; margin: 0; }
+}
