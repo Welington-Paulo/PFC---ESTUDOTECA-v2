@@ -1,95 +1,76 @@
 /* ============================================================
-   css/variables.css - Design System SaaS Elite (V5.0)
+   ESTUDOTECA DESIGN SYSTEM - V6.0 (PREMIUM SaaS)
    ============================================================ */
 
 :root {
-    /* --- CORES DE MARCA (EstudoTeca Core) --- */
-    --primary: #ffb703;            /* Âmbar Vibrante */
-    --primary-hover: #fb8500;
-    --primary-light: rgba(255, 183, 3, 0.15);
+    /* --- PALETA DE CORES (MODERNA & PROFISSIONAL) --- */
+    --primary: #ffb703;            /* Âmbar Principal */
+    --primary-glow: rgba(255, 183, 3, 0.3);
+    --secondary: #023047;          /* Azul Marinho Profundo */
+    --accent: #219ebc;             /* Azul Neon */
     
-    /* --- PALETA NEUTRA (SaaS Slates) --- */
-    --slate-50: #f8fafc;           /* Fundo do App */
-    --slate-100: #f1f5f9;          /* Bordas e Divisores */
-    --slate-200: #e2e8f0;          /* Inputs inativos */
-    --slate-400: #94a3b8;          /* Textos de apoio */
-    --slate-600: #475569;          /* Textos secundários */
-    --slate-800: #1e293b;          /* Títulos e Textos principais */
-    --slate-900: #0f172a;          /* Fundo Sidebar e Modais Dark */
-
-    /* --- SISTEMA DE STATUS (CONFORME SOLICITADO) --- */
-    --status-pending: #f43f5e;     /* ROSA/VERMELHO: Atividade pendente */
-    --status-success: #10b981;     /* ESMERALDA: Atividade concluída */
-    --status-today: #f97316;       /* LARANJA: Compromisso de hoje */
-    --status-upcoming: #eab308;    /* AMARELO: Marcado para o futuro */
-    --status-info: #3b82f6;        /* AZUL: Informativo geral */
-
-    /* --- GLASSMORPHISM & TRANSLUCIDEZ --- */
-    --glass-bg: rgba(255, 255, 255, 0.7);
-    --glass-border: rgba(255, 255, 255, 0.3);
-    --glass-blur: blur(12px);
+    /* --- ESCALA NEUTRA (HIGH CONTRAST) --- */
+    --bg-app: #fdfdfe;             /* Fundo ultra-limpo */
+    --bg-sidebar: #011627;         /* Azul quase preto para Sidebar */
+    --border-light: #eef2f6;       /* Bordas sutis */
+    --glass-bg: rgba(255, 255, 255, 0.75);
     
-    --sidebar-bg: rgba(1, 27, 41, 0.98);
-    --sidebar-item-hover: rgba(255, 255, 255, 0.05);
+    /* --- TIPOGRAFIA (ESTRATÉGIA DE LEITURA) --- */
+    --text-main: #0f172a;          /* Slate 900 */
+    --text-muted: #64748b;         /* Slate 500 */
+    --text-on-dark: #f8fafc;
+    
+    /* --- STATUS SaaS (SINALIZAÇÃO CLARA) --- */
+    --color-success: #10b981;      /* Esmeralda */
+    --color-error: #f43f5e;        /* Rosa choque/Vermelho */
+    --color-warning: #f59e0b;      /* Amarelo */
+    --color-info: #3b82f6;         /* Azul */
 
-    /* --- ELEVAÇÃO E SOMBRAS (EFEITO 3D) --- */
-    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
-    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
-    --shadow-premium: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-    --shadow-modal: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+    /* --- ELEVAÇÃO & SOMBRAS (EFEITO 3D MODERNO) --- */
+    /* Sombras em camadas para parecer que os elementos flutuam */
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.06);
+    --shadow-lg: 0 10px 25px -5px rgba(0,0,0,0.04), 0 8px 10px -6px rgba(0,0,0,0.04);
+    --shadow-premium: 0 20px 50px rgba(2, 48, 71, 0.1);
 
-    /* --- CURVAS E ESPAÇAMENTO --- */
+    /* --- CURVAS (BORDAS SUAVES) --- */
     --radius-sm: 8px;
-    --radius-md: 14px;
-    --radius-lg: 20px;
-    --radius-xl: 32px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
+    --radius-full: 9999px;
 
-    /* --- TIPOGRAFIA --- */
-    --font-main: 'Plus Jakarta Sans', sans-serif;
-    --font-secondary: 'Inter', sans-serif;
+    /* --- TRANSIÇÕES --- */
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* RESET E BASE */
+/* RESET GLOBAL REFINADO */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    outline: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-    font-family: var(--font-main);
-    background-color: var(--slate-50);
-    color: var(--slate-800);
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    background-color: var(--bg-app);
+    color: var(--text-main);
+    line-height: 1.5;
 }
 
-button {
-    font-family: var(--font-main);
-    cursor: pointer;
-    border: none;
-    background: none;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-input, textarea {
-    font-family: var(--font-secondary);
-}
-
-/* Scrollbar Customizada SaaS */
+/* Scrollbar Estilo Apple (Fina e Discreta) */
 ::-webkit-scrollbar {
     width: 6px;
-    height: 6px;
 }
 ::-webkit-scrollbar-track {
     background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-    background: var(--slate-200);
+    background: #cbd5e1;
     border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--slate-400);
+    background: #94a3b8;
 }

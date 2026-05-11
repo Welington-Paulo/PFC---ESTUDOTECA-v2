@@ -3,126 +3,113 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EstudoTeca | Acesso SaaS</title>
+    <title>EstudoTeca | Login Premium</title>
     
-    <!-- Fontes e Ícones Profissionais -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Tipografia -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
-    <!-- CSS EstudoTeca (Certifique-se de que os arquivos existem na pasta css/) -->
+    <!-- CSS -->
     <link rel="stylesheet" href="css/variables.css">
-    <link rel="stylesheet" href="css/global.css">
-    <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/login.css">
 </head>
 <body>
 
-    <!-- Container de Notificações (Toast) -->
     <div id="toast-container"></div>
 
-    <div class="auth-wrapper">
+    <main class="auth-container">
         
-        <!-- LADO ESQUERDO: BRANDING & IMPACTO (Com Blobs Animados no CSS) -->
-        <div class="auth-side-visual">
+        <!-- LADO VISUAL (BRANDING) -->
+        <section class="auth-visual">
             <div class="visual-content">
-                <div class="brand-header">
-                    <!-- A classe auth-logo controla o tamanho da imagem no CSS -->
-                    <img src="assets/logo-branca.png" alt="EstudoTeca" class="auth-logo">
-                </div>
+                <img src="assets/logo-branca.png" alt="EstudoTeca" class="auth-logo">
+                <h1>Transforme seu esforço em <span class="text-gradient">resultados.</span></h1>
+                <p>A plataforma definitiva para estudantes que buscam excelência e organização em alto nível.</p>
                 
-                <h1>Sua jornada rumo ao topo começa aqui.</h1>
-                <p>A plataforma definitiva para organizar seus estudos, dominar disciplinas e conquistar sua vaga no vestibular.</p>
-                
-                <div class="mini-features">
-                    <div class="f-item">
-                        <i class="fa-solid fa-circle-check"></i> 
-                        <span>Cronogramas Inteligentes</span>
+                <div class="auth-features">
+                    <div class="feat-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Cronograma Inteligente</span>
                     </div>
-                    <div class="f-item">
-                        <i class="fa-solid fa-circle-check"></i> 
-                        <span>Simulados em Tempo Real</span>
+                    <div class="feat-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Análise de Desempenho</span>
                     </div>
-                    <div class="f-item">
-                        <i class="fa-solid fa-circle-check"></i> 
-                        <span>Gestão de Progresso SaaS</span>
+                    <div class="feat-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Material Exclusivo Premium</span>
                     </div>
                 </div>
             </div>
             
-            <div class="visual-footer">
-                <p>© <span id="currentYear"></span> EstudoTeca Studio. Todos os direitos reservados.</p>
-            </div>
-        </div>
+            <!-- Blobs Animados de Fundo -->
+            <div class="aura-blob blob-1"></div>
+            <div class="aura-blob blob-2"></div>
+        </section>
 
-        <!-- LADO DIREITO: PAINEL DE ACESSO (CRUD) -->
-        <div class="auth-side-form">
-            <div class="form-container">
+        <!-- LADO DO FORMULÁRIO -->
+        <section class="auth-form-side">
+            <div class="form-box">
                 <header class="form-header">
                     <h2 id="auth-title">Bem-vindo de volta</h2>
-                    <p id="auth-subtitle" class="text-muted">Insira seus dados para acessar sua conta.</p>
+                    <p id="auth-subtitle">Insira suas credenciais para acessar sua conta.</p>
                 </header>
 
-                <button class="google-btn">
+                <button class="btn-google">
                     <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google">
                     Entrar com o Google
                 </button>
 
-                <div class="divider">
+                <div class="auth-divider">
                     <span>ou use seu e-mail</span>
                 </div>
 
-                <form id="authForm">
-                    <!-- Grupo: Nome Completo (SÓ APARECE NO CADASTRO) -->
-                    <div class="form-group hidden" id="nameGroup">
+                <form id="authForm" class="modern-form">
+                    <!-- Campo Nome (Apenas Cadastro) -->
+                    <div class="input-group hidden" id="nameGroup">
                         <label>Nome Completo</label>
                         <div class="input-wrapper">
                             <i class="fa-solid fa-user"></i>
-                            <input type="text" id="regName" class="input-field" placeholder="Ex: Gabriel Silva">
+                            <input type="text" id="regName" placeholder="Ex: Gabriel Silva">
                         </div>
                     </div>
 
-                    <!-- Grupo: E-mail -->
-                    <div class="form-group">
-                        <label>E-mail Corporativo</label>
+                    <div class="input-group">
+                        <label>E-mail</label>
                         <div class="input-wrapper">
                             <i class="fa-solid fa-envelope"></i>
-                            <input type="email" id="authEmail" class="input-field" required placeholder="nome@exemplo.com">
+                            <input type="email" id="authEmail" required placeholder="seu@email.com">
                         </div>
                     </div>
 
-                    <!-- Grupo: Senha -->
-                    <div class="form-group">
+                    <div class="input-group">
                         <div class="label-row">
-                            <label>Sua Senha</label>
-                            <!-- Escondido automaticamente no Cadastro via JS -->
-                            <a href="javascript:void(0)" class="forgot-link" id="forgotLink">Esqueceu a senha?</a>
+                            <label>Senha</label>
+                            <a href="#" class="link-sm" id="forgotLink">Esqueceu?</a>
                         </div>
                         <div class="input-wrapper">
                             <i class="fa-solid fa-lock"></i>
-                            <input type="password" id="authPass" class="input-field" required placeholder="••••••••">
-                            <!-- Botão para Mostrar/Esconder Senha -->
+                            <input type="password" id="authPass" required placeholder="••••••••">
                             <button type="button" class="toggle-pass" onclick="togglePasswordVisibility()">
                                 <i class="fa-solid fa-eye" id="eyeIcon"></i>
                             </button>
                         </div>
                     </div>
 
-                    <button type="submit" class="btn btn-primary" id="btnAuth">
+                    <button type="submit" class="btn-primary-auth" id="btnAuth">
                         <span id="btnText">Acessar Plataforma</span>
                         <i class="fa-solid fa-arrow-right"></i>
                     </button>
                 </form>
 
                 <footer class="form-footer">
-                    <p id="toggleMsg">Novo por aqui? <a href="javascript:void(0)" onclick="toggleAuthMode()">Crie uma conta gratuitamente</a></p>
+                    <p id="toggleMsg">Não tem uma conta? <a href="javascript:void(0)" onclick="toggleAuthMode()">Crie uma agora</a></p>
                 </footer>
             </div>
-        </div>
-    </div>
+        </section>
+    </main>
 
-    <!-- Scripts de Inteligência -->
     <script src="js/services.js"></script>
     <script src="js/auth.js"></script>
-
 </body>
 </html>

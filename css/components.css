@@ -1,199 +1,206 @@
 /* ============================================================
-   css/components.css - Componentes SaaS Elite (V5.0)
+   ESTUDOTECA COMPONENTS - V6.0
    ============================================================ */
 
-/* --- 1. BOTÕES PREMIUM (ESTADOS E BRILHOS) --- */
-.btn-primary-glow {
+/* 1. WELCOME BANNER (HERO) */
+.welcome-banner {
+    background: linear-gradient(135deg, var(--secondary) 0%, #064e72 100%);
+    background-image: url('https://www.transparenttextures.com/patterns/carbon-fibre.png'), 
+                      linear-gradient(135deg, var(--secondary) 0%, #064e72 100%);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-premium);
+}
+
+.welcome-banner::after {
+    content: '';
+    position: absolute;
+    top: -50%; right: -10%;
+    width: 300px; height: 300px;
     background: var(--primary);
-    color: var(--slate-900);
-    padding: 14px 28px;
+    filter: blur(100px);
+    opacity: 0.15;
+}
+
+.banner-text h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    letter-spacing: -1px;
+}
+
+.banner-text p {
+    opacity: 0.8;
+    font-size: 1.1rem;
+}
+
+.mini-stat {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 20px 30px;
     border-radius: var(--radius-md);
-    font-weight: 700;
-    font-size: 0.95rem;
-    box-shadow: 0 15px 30px -10px rgba(255, 183, 3, 0.5);
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.btn-primary-glow:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 20px 40px -10px rgba(255, 183, 3, 0.6);
-    background: var(--primary-hover);
-}
-
-.btn-secondary-outline {
-    background: transparent;
-    border: 2px solid var(--slate-200);
-    color: var(--slate-600);
-    padding: 12px 28px;
-    border-radius: var(--radius-md);
-    font-weight: 700;
-}
-
-.btn-secondary-outline:hover {
-    border-color: var(--primary);
+.stat-value {
+    display: block;
+    font-size: 2rem;
+    font-weight: 800;
     color: var(--primary);
-    background: var(--primary-light);
 }
 
-/* --- 2. MODAIS CENTRALIZADOS (EFEITO GLASS) --- */
-.modal-overlay-blur {
+.stat-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* 2. GLASS CARDS (CARDS DE ESTATÍSTICAS) */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+.glass-card {
+    background: white;
+    padding: 24px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: var(--transition);
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-premium);
+    border-color: var(--primary-glow);
+}
+
+.icon-box {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+}
+
+.icon-box.blue { background: #e0f2fe; color: #0ea5e9; }
+.icon-box.green { background: #dcfce7; color: #22c55e; }
+.icon-box.amber { background: #fef3c7; color: #f59e0b; }
+
+.data-box h3 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--text-main);
+    line-height: 1;
+}
+
+.data-box p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: 4px;
+}
+
+/* 3. FILTROS (PILLS) */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    margin-top: 40px;
+}
+
+.header-filters {
+    display: flex;
+    gap: 8px;
+    background: #f1f5f9;
+    padding: 5px;
+    border-radius: var(--radius-full);
+}
+
+.filter-pill {
+    padding: 8px 20px;
+    border-radius: var(--radius-full);
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    transition: var(--transition);
+}
+
+.filter-pill.active {
+    background: white;
+    color: var(--secondary);
+    box-shadow: var(--shadow-sm);
+}
+
+/* 4. MODAL SISTEMA (CENTRALIZADO) */
+.modal-overlay {
     position: fixed;
     top: 0; left: 0;
     width: 100%; height: 100%;
-    background: rgba(15, 23, 42, 0.6);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(8px);
     display: flex;
-    align-items: center; /* CENTRALIZA VERTICAL */
-    justify-content: center; /* CENTRALIZA HORIZONTAL */
+    align-items: center;
+    justify-content: center;
     z-index: 2000;
     padding: 20px;
 }
 
-.modal-card-premium {
-    background: var(--white);
-    width: 100%;
-    max-width: 480px;
-    border-radius: var(--radius-xl);
-    padding: 40px;
-    position: relative;
-    box-shadow: var(--shadow-modal);
-    border: 1px solid var(--glass-border);
-    animation: modalScaleIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes modalScaleIn {
-    from { opacity: 0; transform: scale(0.9) translateY(20px); }
-    to { opacity: 1; transform: scale(1) translateY(0); }
-}
-
-.modal-close-btn {
-    position: absolute;
-    top: 25px; right: 25px;
-    width: 40px; height: 40px;
-    border-radius: 50%;
-    background: var(--slate-50);
-    color: var(--slate-400);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.modal-close-btn:hover { background: var(--status-pending); color: white; }
-
-/* --- 3. SISTEMA DE NOTIFICAÇÕES COLORIDAS --- */
-.notif-panel {
-    position: absolute;
-    top: 75px; right: 0;
-    width: 360px;
-    background: var(--white);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-premium);
-    border: 1px solid var(--slate-100);
-    overflow: hidden;
-}
-
-.notif-item {
-    padding: 16px 20px;
-    border-bottom: 1px solid var(--slate-50);
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    border-left: 5px solid transparent;
-    transition: 0.2s;
-}
-
-/* Lógica de cores solicitada */
-.notif-item.pending { border-left-color: var(--status-pending); background: #fff1f2; }
-.notif-item.success { border-left-color: var(--status-success); background: #f0fdf4; }
-.notif-item.today { border-left-color: var(--status-today); background: #fff7ed; }
-.notif-item.upcoming { border-left-color: var(--status-upcoming); background: #fefce8; }
-
-.notif-item strong { font-size: 0.9rem; color: var(--slate-800); }
-.notif-item small { font-size: 0.75rem; color: var(--slate-400); font-weight: 600; }
-
-/* --- 4. INPUTS MODERNOS --- */
-.form-group-modern {
-    margin-bottom: 25px;
-}
-
-.form-group-modern label {
-    display: block;
-    font-size: 0.8rem;
-    font-weight: 800;
-    color: var(--slate-800);
-    text-transform: uppercase;
-    margin-bottom: 10px;
-}
-
-.input-with-icon {
-    position: relative;
-    display: flex;
-    align-items: center;
-}
-
-.input-with-icon i {
-    position: absolute;
-    left: 20px;
-    color: var(--slate-400);
-}
-
-.input-with-icon input {
-    width: 100%;
-    padding: 16px 16px 16px 50px;
-    border-radius: var(--radius-md);
-    border: 2px solid var(--slate-100);
-    background: var(--slate-50);
-    font-size: 1rem;
-    transition: 0.3s;
-}
-
-.input-with-icon input:focus {
-    border-color: var(--primary);
+.modal-card {
     background: white;
-    box-shadow: 0 0 0 5px var(--primary-light);
+    width: 100%;
+    max-width: 500px;
+    padding: 40px;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-premium);
+    position: relative;
+    animation: modalPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* --- 5. STATS CARDS (INÍCIO) --- */
-.stat-glass-card {
-    background: var(--white);
-    padding: 25px;
-    border-radius: var(--radius-lg);
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    border: 1px solid var(--slate-100);
-    box-shadow: var(--shadow-md);
+@keyframes modalPop {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
 }
 
-.card-icon {
-    width: 60px; height: 60px;
-    border-radius: var(--radius-md);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.5rem;
-}
-
-.card-icon.blue { background: #eff6ff; color: #3b82f6; }
-.card-icon.emerald { background: #ecfdf5; color: #10b981; }
-.card-icon.gold { background: #fffbeb; color: #f59e0b; }
-
-.card-data h3 { font-size: 1.8rem; margin: 0; color: var(--slate-800); letter-spacing: -1px; }
-.card-data p { font-size: 0.85rem; color: var(--slate-400); font-weight: 700; text-transform: uppercase; }
-
-/* --- 6. TOASTS (ALERTAS) --- */
+/* 5. TOAST NOTIFICATIONS */
 .toast {
-    background: var(--slate-900);
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--secondary);
     color: white;
-    padding: 15px 25px;
-    border-radius: 50px;
+    padding: 16px 24px;
+    border-radius: var(--radius-md);
     display: flex;
     align-items: center;
     gap: 12px;
     box-shadow: var(--shadow-premium);
-    margin-bottom: 10px;
-    animation: toastSlideIn 0.4s ease forwards;
+    z-index: 3000;
+    animation: toastIn 0.5s ease forwards;
 }
 
-@keyframes toastSlideIn {
-    from { transform: translateX(100%); opacity: 0; }
+@keyframes toastIn {
+    from { transform: translateX(100px); opacity: 0; }
     to { transform: translateX(0); opacity: 1; }
 }
+
+/* 6. UTILS */
+.hidden { display: none !important; }
